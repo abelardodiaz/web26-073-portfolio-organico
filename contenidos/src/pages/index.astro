@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Franja from '../components/Franja.astro';
+import { tema, traeCanales, traeVideos } from '../lib';
+import azotea from '../assets/azotea.webp';
+import azoteaCel from '../assets/azotea-cel.webp';
+const [canales, videos] = await Promise.all([traeCanales(), traeVideos()]);
+// La azotea es pixel art ya optimizado: se sirve sin volver a comprimirla.
+---
+<Base titulo="Videos de Abelardo Díaz" descripcion="Código, curiosidades e inteligencia artificial para la chamba. Todos los videos de AbeloDev, Chécale, bro y Chamba Inteligente en un solo lugar.">
+  <main>
+    <section class="azotea">
+      <picture>
+        <source media="(max-width:640px)" srcset={azoteaCel.src} width={azoteaCel.width} height={azoteaCel.height} />
+        <img src={azotea.src} width={azotea.width} height={azotea.height} fetchpriority="high" alt="Azotea al atardecer: el monito de Abelardo saluda, a su lado un globo de chat naranja y en el cielo un dron con una bolsa de sangre" />
+      </picture>
+      <div class="rot"><div class="in"><h1>Mis videos</h1><p>Código, curiosidades e inteligencia artificial para la chamba.</p></div></div>
+    </section>
+    <nav class="saltos" aria-label="Ir a un canal">
+      <ul>{canales.map((c) => <li class={c.data.estilo} style={tema(c)}><a href={`#${c.id}`}>{c.data.nombre}</a></li>)}</ul>
+    </nav>
+    {canales.map((c) => <Franja canal={c} videos={videos.filter((v) => v.data.canal.id === c.id)} tope={8} />)}
+  </main>
+</Base>

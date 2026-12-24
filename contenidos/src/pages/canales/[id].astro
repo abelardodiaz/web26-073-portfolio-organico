@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Franja from '../../components/Franja.astro';
+import { traeCanales, traeVideos, type Canal, type Video } from '../../lib';
+export async function getStaticPaths() {
+  const [canales, videos] = await Promise.all([traeCanales(), traeVideos()]);
+  return canales.map((canal) => ({
+    params: { id: canal.id },
+    props: { canal, videos: videos.filter((v) => v.data.canal.id === canal.id) },
+  }));
+}
+interface Props { canal: Canal; videos: Video[] }
+const { canal, videos } = Astro.props;
+---
+<Base titulo={`${canal.data.nombre}: todos los videos`} descripcion={canal.data.lema}>
+  <main><Franja canal={canal} videos={videos} nivel="h1" /></main>
+</Base>

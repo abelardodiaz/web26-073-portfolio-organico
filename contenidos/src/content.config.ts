@@ -1,0 +1,50 @@
+import { defineCollection, reference } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import redes from './data/redes.json';
+
+const red = z.enum(Object.keys(redes) as [keyof typeof redes, ...(keyof typeof redes)[]]);
+
+// Un canal nuevo es un archivo más en src/content/canales.
+const canales = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/canales' }),
+  schema: ({ image }) =>
+    z.object({
+      orden: z.number(),
+      nombre: z.string(),
+      // La parte entre asteriscos sale en el color de acento: "Abelo*Dev*".
+      titulo: z.string(),
+      lema: z.string(),
+      estilo: z.enum(['pixel', 'calcomania', 'recorte']),
+      colores: z.object({
+        fondo: z.string(),
+        texto: z.string(),
+        boton: z.string(),
+        textoBoton: z.string(),
+        partes: z.string(),
+      }),
+      redes: z.partialRecord(red, z.url()),
+      dibujo: image().optional(),
+      textoDibujo: z.string().optional(),
+    }),
+});
+
+// Un video nuevo es un archivo más en src/content/videos. Sin liga de YouTube no entra.
+const videos = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/videos' }),
+  schema: ({ image }) =>
+    z.object({
+      canal: reference('canales'),
+      numero: z.number().default(0),
+      titulo: z.string(),
+      fecha: z.coerce.date(),
+      dura: z.string().regex(/^\d+:\d\d$/),
+      portada: image(),
+      youtube: z.string().regex(/^[\w-]{11}$/),
+      enlaces: z.partialRecord(red, z.url()).default({}),
+      partes: z.array(z.tuple([z.number(), z.string()])).default([]),
+      nota: z.string().optional(),
+    }),
+});
+
+export const collections = { canales, videos };

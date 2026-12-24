@@ -1,0 +1,13 @@
+{
+  "orden": 3,
+  "nombre": "Chamba Inteligente",
+  "titulo": "Chamba Inteligente",
+  "lema": "Inteligencia artificial para tu trabajo de diario, explicada fácil y sin rollos.",
+  "estilo": "recorte",
+  "colores": { "fondo": "#ffb520", "texto": "#201c3d", "boton": "#d81f68", "textoBoton": "#ffffff", "partes": "#ffe3a8" },
+  "redes": {
+    "youtube": "https://www.youtube.com/@chamba_inteligente"
+  },
+  "dibujo": "./duet.webp",
+  "textoDibujo": "Globo de chat naranja que saluda"
+}

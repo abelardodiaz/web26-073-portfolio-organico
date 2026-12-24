@@ -1,0 +1,6 @@
+{
+  "youtube": { "nombre": "YouTube", "color": "#ff0033", "video": "https://www.youtube.com/shorts/" },
+  "facebook": { "nombre": "Facebook", "color": "#0866ff" },
+  "tiktok": { "nombre": "TikTok", "color": "#000000" },
+  "instagram": { "nombre": "Instagram", "color": "#000000" }
+}
