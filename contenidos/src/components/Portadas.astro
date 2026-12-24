@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import type { Video } from '../lib';
+interface Props { videos: Video[] }
+const { videos } = Astro.props;
+---
+<ul class="rejilla">
+  {videos.map((v) => (
+    <li>
+      <a href={`/videos/${v.id}/`}>
+        <Image src={v.data.portada} alt="" widths={[360, 540, 720]} sizes="(max-width:760px) 46vw, 280px" loading="lazy" />
+        <h3>{v.data.titulo}</h3>
+        <small>{v.data.dura}</small>
+      </a>
+    </li>
+  ))}
+</ul>

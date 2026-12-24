@@ -1,0 +1,9 @@
+---
+// El icono de cada red va tal cual lo pide su marca: su color, sin contorno, sin girar.
+// Lo que cambia con el canal es la plaquita blanca donde va puesto (ver .placa en sitio.css).
+import iconos from '../data/iconos.json';
+import redes from '../data/redes.json';
+interface Props { red: keyof typeof redes }
+const { red } = Astro.props;
+---
+<span class="placa"><svg viewBox="0 0 24 24" aria-hidden="true" fill={redes[red].color}><path d={iconos[red]} /></svg></span>

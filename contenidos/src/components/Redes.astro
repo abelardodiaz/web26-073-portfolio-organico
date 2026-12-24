@@ -1,0 +1,22 @@
+---
+import Icono from './Icono.astro';
+import redes from '../data/redes.json';
+type Red = keyof typeof redes;
+interface Props {
+  enlaces: Partial<Record<Red, string>>;
+  de: string;
+  soloIcono?: boolean;
+}
+const { enlaces, de, soloIcono = false } = Astro.props;
+// Salen en el orden de redes.json. La red que no tenga liga simplemente no aparece.
+const lista = (Object.keys(redes) as Red[]).filter((r) => enlaces[r]);
+---
+<ul class:list={['redes', { solo: soloIcono }]}>
+  {lista.map((r) => (
+    <li>
+      <a class="red" href={enlaces[r]} aria-label={`${de} en ${redes[r].nombre}`}>
+        <Icono red={r} />{!soloIcono && <span>{redes[r].nombre}</span>}
+      </a>
+    </li>
+  ))}
+</ul>

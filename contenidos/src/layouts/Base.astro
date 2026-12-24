@@ -1,0 +1,68 @@
+---
+import '@fontsource/jersey-10/latin.css';
+import '@fontsource-variable/sofia-sans';
+import '@fontsource-variable/sofia-sans-condensed';
+import '@fontsource-variable/baloo-2';
+import '../styles/sitio.css';
+import { Image, getImage } from 'astro:assets';
+import foto from '../assets/foto.png';
+import azotea from '../assets/azotea.webp';
+import sitio from '../data/sitio.json';
+import Redes from '../components/Redes.astro';
+import { tema, traeCanales } from '../lib';
+
+interface Props { titulo: string; descripcion: string; imagen?: ImageMetadata; datos?: object }
+const { titulo, descripcion, imagen, datos } = Astro.props;
+const canales = await traeCanales();
+const social = await getImage(
+  imagen ? { src: imagen, format: 'jpg' } : { src: azotea, width: 1200, height: 630, fit: 'cover', format: 'jpg' },
+);
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1c1230" />
+    {!sitio.indexar && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" href={foto.src} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(social.src, Astro.site)} />
+    <meta name="twitter:card" content={imagen ? 'summary' : 'summary_large_image'} />
+    {datos && <script type="application/ld+json" is:inline set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <header class="barra">
+      <div class="in">
+        <a class="yo" href="/"><Image src={foto} alt="" width={72} height={72} loading="eager" />Abelardo Díaz</a>
+        <nav aria-label="Canales">
+          <ul>{canales.map((c) => <li><a href={`/#${c.id}`}>{c.data.nombre}</a></li>)}</ul>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer>
+      <div class="in">
+        <div class="pie">
+          {canales.map((c) => (
+            <div class={c.data.estilo} style={tema(c)}>
+              <h3>{c.data.nombre}</h3>
+              <Redes enlaces={c.data.redes} de={c.data.nombre} soloIcono />
+            </div>
+          ))}
+        </div>
+        <p class="fin">
+          Hecho en San Luis Potosí. Mi trabajo como desarrollador está en <a href="https://abelardodiaz.dev">abelardodiaz.dev</a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

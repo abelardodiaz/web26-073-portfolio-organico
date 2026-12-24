@@ -1,0 +1,5 @@
+---
+interface Props { texto: string }
+const partes = Astro.props.texto.split('*');
+---
+{partes.map((p, i) => (i % 2 ? <span>{p}</span> : p))}

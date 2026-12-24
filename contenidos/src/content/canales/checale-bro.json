@@ -1,0 +1,13 @@
+{
+  "orden": 2,
+  "nombre": "Chécale, bro",
+  "titulo": "Chécale, *bro*",
+  "lema": "Curiosidades de todo, contadas rapidito.",
+  "estilo": "calcomania",
+  "colores": { "fondo": "#22bcb6", "texto": "#2a1040", "boton": "#ffd23d", "textoBoton": "#2a1040", "partes": "#9be6df" },
+  "redes": {
+    "youtube": "https://www.youtube.com/@checalebro",
+    "facebook": "https://www.facebook.com/checalebro",
+    "tiktok": "https://www.tiktok.com/@checalebro"
+  }
+}

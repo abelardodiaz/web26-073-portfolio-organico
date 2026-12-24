@@ -1,0 +1,20 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Canal = CollectionEntry<'canales'>;
+export type Video = CollectionEntry<'videos'>;
+
+export const traeCanales = async () =>
+  (await getCollection('canales')).sort((a, b) => a.data.orden - b.data.orden);
+
+export const traeVideos = async () =>
+  (await getCollection('videos')).sort(
+    (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime() || b.data.numero - a.data.numero,
+  );
+
+export const tema = ({ data: { colores: c } }: Canal) =>
+  `--fondo:${c.fondo};--texto:${c.texto};--boton:${c.boton};--texto-boton:${c.textoBoton};--partes:${c.partes}`;
+
+export const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+export const fechaLarga = (f: Date) =>
+  f.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

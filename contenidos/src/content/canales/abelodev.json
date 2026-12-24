@@ -1,0 +1,12 @@
+{
+  "orden": 1,
+  "nombre": "AbeloDev",
+  "titulo": "Abelo*Dev*",
+  "lema": "Te enseño cómo trabajo con inteligencia artificial: Claude, MCP, seguridad y código. Casi todo sale de casos míos.",
+  "estilo": "pixel",
+  "colores": { "fondo": "#2a1b3d", "texto": "#fff4dc", "boton": "#b6ee5a", "textoBoton": "#231a28", "partes": "#4d3a6b" },
+  "redes": {
+    "youtube": "https://www.youtube.com/@AbeloDev",
+    "facebook": "https://www.facebook.com/abelodev1"
+  }
+}

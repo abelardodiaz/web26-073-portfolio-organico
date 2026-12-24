@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import Titulo from './Titulo.astro';
+import Redes from './Redes.astro';
+import Portadas from './Portadas.astro';
+import { tema, type Canal, type Video } from '../lib';
+interface Props { canal: Canal; videos: Video[]; tope?: number; nivel?: 'h1' | 'h2' }
+const { canal, videos, tope = Infinity, nivel: Nivel = 'h2' } = Astro.props;
+const { nombre, titulo, lema, estilo, redes, dibujo, textoDibujo } = canal.data;
+const forma = videos.length > 1 ? 'varios' : videos.length ? 'uno' : 'dos';
+---
+<section class:list={['franja', estilo]} id={canal.id} style={tema(canal)}>
+  <div class:list={['in', forma]}>
+    <div>
+      <Nivel class="nombre"><Titulo texto={titulo} /></Nivel>
+      <p class="lema">{lema}</p>
+      {!videos.length && <p class="pronto">El primer video sale pronto.</p>}
+      <Redes enlaces={redes} de={nombre} />
+    </div>
+    {videos.length > 0 && <Portadas videos={videos.slice(0, tope)} />}
+    {!videos.length && dibujo && <Image class="dibujo" src={dibujo} alt={textoDibujo ?? ''} />}
+    {videos.length > tope && <a class="todos" href={`/canales/${canal.id}/`}>Ver los {videos.length} videos</a>}
+  </div>
+</section>

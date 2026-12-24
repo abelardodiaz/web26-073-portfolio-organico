@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Redes from '../../components/Redes.astro';
+import Portadas from '../../components/Portadas.astro';
+import redesTodas from '../../data/redes.json';
+import { fechaLarga, reloj, tema, traeCanales, traeVideos, type Canal, type Video } from '../../lib';
+
+export async function getStaticPaths() {
+  const [canales, videos] = await Promise.all([traeCanales(), traeVideos()]);
+  return videos.map((video) => ({
+    params: { id: video.id },
+    props: {
+      video,
+      canal: canales.find((c) => c.id === video.data.canal.id)!,
+      otros: videos.filter((v) => v !== video && v.data.canal.id === video.data.canal.id).slice(0, 4),
+    },
+  }));
+}
+interface Props { video: Video; canal: Canal; otros: Video[] }
+const { video, canal, otros } = Astro.props;
+const { titulo, fecha, dura, portada, youtube, enlaces, partes, nota } = video.data;
+const { Content } = await render(video);
+const enYouTube = redesTodas.youtube.video + youtube;
+const resumen = (video.body ?? '').trim().replace(/\s+/g, ' ');
+const foto = await getImage({ src: portada, format: 'jpg' });
+const [min, seg] = dura.split(':').map(Number);
+const datos = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: titulo,
+  description: resumen,
+  uploadDate: fecha.toISOString().slice(0, 10),
+  duration: `PT${min}M${seg}S`,
+  thumbnailUrl: new URL(foto.src, Astro.site),
+  embedUrl: `https://www.youtube.com/embed/${youtube}`,
+};
+---
+<Base titulo={`${titulo} | ${canal.data.nombre}`} descripcion={resumen.slice(0, 160)} imagen={portada} datos={datos}>
+  <main class:list={['ficha', canal.data.estilo]} style={tema(canal)}>
+    <div class="in">
+      <a class="volver" href={`/#${canal.id}`}>Volver a {canal.data.nombre}</a>
+      <div class="cine">
+        <div>
+          <div class="pantalla" id="pantalla" data-youtube={youtube} data-titulo={titulo}>
+            <div id="cine"><a href={enYouTube}><Image src={portada} alt="" loading="eager" /><span>Ver en YouTube</span></a></div>
+          </div>
+          <p id="aviso" role="status"></p>
+        </div>
+        <div>
+          <h1>{titulo}</h1>
+          <p class="meta">{fechaLarga(fecha)} · {dura}</p>
+          {partes.length > 0 && (
+            <div id="brinca" hidden>
+              <h2>Brinca a una parte</h2>
+              <div class="partes">
+                {partes.map(([s, n]) => <button type="button" data-seg={s} aria-pressed="false"><b>{reloj(s)}</b>{n}</button>)}
+              </div>
+            </div>
+          )}
+          <h2>De qué trata</h2>
+          <div class="txt"><Content /></div>
+          <h2>Míralo en su red</h2>
+          <Redes enlaces={{ ...enlaces, youtube: enYouTube }} de={titulo} />
+          {nota && <p class="nota">{nota}</p>}
+        </div>
+      </div>
+      {otros.length > 0 && <div class="mas"><h2>Más de {canal.data.nombre}</h2><Portadas videos={otros} /></div>}
+    </div>
+  </main>
+  <script src="../../scripts/reproductor.ts"></script>
+</Base>
