@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.37.0] - 2026-12-24
+
+### Added
+- `contenidos/`: video "ChatGPT ya maneja tu compu" (Chamba Inteligente), como
+  mp4 temporal de 12 MB hasta que este en YouTube.
+
 ## [0.36.0] - 2026-12-24
 
 ### Added
