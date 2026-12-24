@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.33.0] - 2026-12-24
+
+### Added
+- `contenidos/`: sitio estatico en Astro con los videos de los tres canales
+  (AbeloDev, Chamba Inteligente y Checale, bro), para contenidos.abelardodiaz.dev.
+  Proyecto independiente de `site/`, con su propio proyecto en Vercel. Contenido
+  y diseno se hacen fuera de este repo y llegan por rama.
+- Al integrar: lockfile regenerado (traia dos paquetes con menos de 24 h de
+  publicados, que pnpm rechaza), buscadores encendidos y `contenidos/vercel.json`
+  con el mismo `ignoreCommand` que `site/`.
+
 ## [0.32.2] - 2026-12-24
 
 ### Changed
