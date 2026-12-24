@@ -1,0 +1,39 @@
+---
+title: "Mis videos: un sitio para los tres canales"
+slug: "contenidos-videos"
+description: "Sitio estatico en Astro que junta los videos de AbeloDev, Checale, bro y Chamba Inteligente. Cada video tiene su pagina, con el reproductor de YouTube y botones para saltar a cada parte."
+stack: ["astro", "typescript", "youtube", "vercel"]
+category: "portfolio"
+featured: false
+date: "2026-12-24"
+thumbnail: "/projects/contenidos-videos/00-thumb.webp"
+links:
+  - label: "Ver el sitio"
+    url: "https://contenidos.abelardodiaz.dev"
+---
+
+## Que es
+
+El lugar donde estan juntos los videos de mis tres canales:
+
+- **AbeloDev**: como trabajo con inteligencia artificial, con Claude, MCP, seguridad y codigo.
+- **Checale, bro**: curiosidades contadas rapido.
+- **Chamba Inteligente**: inteligencia artificial para el trabajo.
+
+<figure className="my-8">
+<img src="/projects/contenidos-videos/01-portada.webp" alt="Portada del sitio: Abelardo en pixel art saluda desde una azotea, junto a la mascota de Chamba Inteligente, con botones para los tres canales" className="w-full rounded-lg border border-border" loading="lazy" />
+<figcaption className="text-center text-sm text-muted-foreground">La portada, con un acceso a cada canal.</figcaption>
+</figure>
+
+[**Ver el sitio →**](https://contenidos.abelardodiaz.dev/)
+
+## Como funciona
+
+Cada video tiene su propia pagina, con el reproductor de YouTube y botones para
+saltar directo a una parte.
+
+Es un sitio estatico hecho con Astro: no tiene servidor ni base de datos.
+Agregar un video es agregar un archivo de texto y su portada.
+
+Vive en el mismo repositorio que este portafolio, pero cada sitio se publica por
+separado: un cambio en uno no vuelve a construir el otro.

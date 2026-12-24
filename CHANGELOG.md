@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.33.2] - 2026-12-24
+
+### Added
+- Proyecto "Mis videos" en /projects, con enlace a contenidos.abelardodiaz.dev,
+  que ya esta en linea con su dominio y certificado.
+
 ## [0.33.1] - 2026-12-24
 
 ### Added
