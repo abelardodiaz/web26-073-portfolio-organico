@@ -29,22 +29,26 @@ const canales = defineCollection({
     }),
 });
 
-// Un video nuevo es un archivo más en src/content/videos. Sin liga de YouTube no entra.
+// Un video nuevo es un archivo más en src/content/videos. Lleva su id de YouTube o, si
+// todavía no está ahí, un .mp4 en public/archivos.
 const videos = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/videos' }),
   schema: ({ image }) =>
-    z.object({
-      canal: reference('canales'),
-      numero: z.number().default(0),
-      titulo: z.string(),
-      fecha: z.coerce.date(),
-      dura: z.string().regex(/^\d+:\d\d$/),
-      portada: image(),
-      youtube: z.string().regex(/^[\w-]{11}$/),
-      enlaces: z.partialRecord(red, z.url()).default({}),
-      partes: z.array(z.tuple([z.number(), z.string()])).default([]),
-      nota: z.string().optional(),
-    }),
+    z
+      .object({
+        canal: reference('canales'),
+        numero: z.number().default(0),
+        titulo: z.string(),
+        fecha: z.coerce.date(),
+        dura: z.string().regex(/^\d+:\d\d$/),
+        portada: image(),
+        youtube: z.string().regex(/^[\w-]{11}$/).optional(),
+        archivo: z.string().regex(/^[\w-]+\.mp4$/).optional(),
+        enlaces: z.partialRecord(red, z.url()).default({}),
+        partes: z.array(z.tuple([z.number(), z.string()])).default([]),
+        nota: z.string().optional(),
+      })
+      .refine((v) => v.youtube || v.archivo, 'Falta youtube o archivo'),
 });
 
 export const collections = { canales, videos };

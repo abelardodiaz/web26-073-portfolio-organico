@@ -61,6 +61,7 @@ a { color: inherit; }
 .calcomania.franja .nombre span { color: var(--boton); }
 .calcomania .lema { font-weight: 700; }
 .recorte.franja { background: radial-gradient(circle at 78% 108%, #fbe6a4 0 26%, #fcd267 26.2% 42%, #fdc340 42.2% 60%, var(--fondo) 60.2%); }
+.recorte.franja { padding-bottom: clamp(110px, 11vw, 140px); }
 .recorte.franja::after { content: ''; position: absolute; left: -10%; right: -10%; bottom: -150px; height: 230px; border-radius: 50%; background: #1f9a66; }
 .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: center; gap: 20px; }
 .dibujo { width: 100%; max-width: 360px; justify-self: center; }
@@ -113,7 +114,9 @@ a { color: inherit; }
 @media (max-width: 760px) { .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .uno { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 28px 56px; align-items: center; }
 .uno .rejilla { margin: 0; grid-template-columns: minmax(0, 1fr); }
-@media (max-width: 760px) { .uno { grid-template-columns: minmax(0, 1fr); } .uno .rejilla { max-width: 300px; } }
+.par { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); }
+.par .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .uno { grid-template-columns: minmax(0, 1fr); } .uno:not(.par) .rejilla { max-width: 300px; } }
 @media (prefers-reduced-motion: reduce) { .rejilla img, .red { transition: none; } }
 
 /* página de video */
