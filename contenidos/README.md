@@ -33,9 +33,21 @@ nota: "Fuentes o avisos, si hay."
 De qué trata, en dos o tres frases.
 ```
 
-- Sin `youtube` el sitio no se construye. Agrégalo ya que el video sea público.
+- Lleva `youtube` o `archivo`; sin ninguno de los dos el sitio no se construye. Pon el de YouTube ya que el video sea público.
 - `enlaces`, `partes` y `nota` son opcionales. La red que no tenga liga no sale.
 - En la portada del sitio salen los 8 más nuevos de cada canal. Los demás, en la página del canal.
+
+## Un video que todavía no está en YouTube
+
+1. Saca una copia ligera, de unos 10 MB. Lo que entra a git se queda en su historial, aunque luego lo borres.
+
+```sh
+ffmpeg -i original.mp4 -vf scale=720:1280:flags=lanczos -c:v libx264 -preset slower -crf 28 \
+  -profile:v high -pix_fmt yuv420p -g 60 -c:a aac -b:a 128k -movflags +faststart nombre.mp4
+```
+
+2. Ponla en `public/archivos/` y en el `.md` usa `archivo: nombre.mp4` en lugar de `youtube`.
+3. Cuando lo subas a YouTube, cambia `archivo` por `youtube` y borra el `.mp4`. La dirección de la página no cambia.
 
 ## Agregar un canal
 
@@ -49,6 +61,8 @@ Un archivo más en `src/content/canales/`: nombre, lema, colores, redes y uno de
 Los iconos van con su color oficial, sin contorno ni efectos, porque así lo piden las marcas. Lo que cambia con cada canal es la plaquita blanca y el botón.
 
 ## Reproductor
+
+`src/scripts/propio.ts` es para los videos con `archivo`: usa el reproductor del navegador y sus botones sí arrancan el video.
 
 `src/scripts/reproductor.ts` usa el reproductor de YouTube. La vista cuenta cuando la persona le da play ahí, por eso los botones de partes no arrancan el video solos la primera vez. Si YouTube no abre, queda la portada con su liga.
 

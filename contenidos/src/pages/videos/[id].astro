@@ -20,11 +20,15 @@ export async function getStaticPaths() {
 }
 interface Props { video: Video; canal: Canal; otros: Video[] }
 const { video, canal, otros } = Astro.props;
-const { titulo, fecha, dura, portada, youtube, enlaces, partes, nota } = video.data;
+const { titulo, fecha, dura, portada, youtube, archivo, enlaces, partes, nota } = video.data;
 const { Content } = await render(video);
-const enYouTube = redesTodas.youtube.video + youtube;
+// Si ya tiene YouTube, manda YouTube aunque siga el archivo.
+const enYouTube = youtube && redesTodas.youtube.video + youtube;
+const propio = youtube ? undefined : `/archivos/${archivo}`;
+const susRedes = { ...enlaces, ...(enYouTube && { youtube: enYouTube }) };
 const resumen = (video.body ?? '').trim().replace(/\s+/g, ' ');
 const foto = await getImage({ src: portada, format: 'jpg' });
+const cartel = await getImage({ src: portada, format: 'webp' });
 const [min, seg] = dura.split(':').map(Number);
 const datos = {
   '@context': 'https://schema.org',
@@ -34,7 +38,7 @@ const datos = {
   uploadDate: fecha.toISOString().slice(0, 10),
   duration: `PT${min}M${seg}S`,
   thumbnailUrl: new URL(foto.src, Astro.site),
-  embedUrl: `https://www.youtube.com/embed/${youtube}`,
+  ...(propio ? { contentUrl: new URL(propio, Astro.site) } : { embedUrl: `https://www.youtube.com/embed/${youtube}` }),
 };
 ---
 <Base titulo={`${titulo} | ${canal.data.nombre}`} descripcion={resumen.slice(0, 160)} imagen={portada} datos={datos}>
@@ -43,9 +47,15 @@ const datos = {
       <a class="volver" href={`/#${canal.id}`}>Volver a {canal.data.nombre}</a>
       <div class="cine">
         <div>
-          <div class="pantalla" id="pantalla" data-youtube={youtube} data-titulo={titulo}>
-            <div id="cine"><a href={enYouTube}><Image src={portada} alt="" loading="eager" /><span>Ver en YouTube</span></a></div>
-          </div>
+          {propio ? (
+            <div class="pantalla">
+              <video id="propio" src={propio} poster={cartel.src} aria-label={titulo} controls playsinline preload="metadata"></video>
+            </div>
+          ) : (
+            <div class="pantalla" id="pantalla" data-youtube={youtube} data-titulo={titulo}>
+              <div id="cine"><a href={enYouTube}><Image src={portada} alt="" loading="eager" /><span>Ver en YouTube</span></a></div>
+            </div>
+          )}
           <p id="aviso" role="status"></p>
         </div>
         <div>
@@ -61,13 +71,14 @@ const datos = {
           )}
           <h2>De qué trata</h2>
           <div class="txt"><Content /></div>
-          <h2>Míralo en su red</h2>
-          <Redes enlaces={{ ...enlaces, youtube: enYouTube }} de={titulo} />
+          {Object.keys(susRedes).length > 0
+            ? <><h2>Míralo en su red</h2><Redes enlaces={susRedes} de={titulo} /></>
+            : <><h2>Sigue el canal</h2><Redes enlaces={canal.data.redes} de={canal.data.nombre} /></>}
           {nota && <p class="nota">{nota}</p>}
         </div>
       </div>
       {otros.length > 0 && <div class="mas"><h2>Más de {canal.data.nombre}</h2><Portadas videos={otros} /></div>}
     </div>
   </main>
-  <script src="../../scripts/reproductor.ts"></script>
+  {propio ? <script src="../../scripts/propio.ts"></script> : <script src="../../scripts/reproductor.ts"></script>}
 </Base>

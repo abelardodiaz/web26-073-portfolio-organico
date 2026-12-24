@@ -7,7 +7,7 @@ import { tema, type Canal, type Video } from '../lib';
 interface Props { canal: Canal; videos: Video[]; tope?: number; nivel?: 'h1' | 'h2' }
 const { canal, videos, tope = Infinity, nivel: Nivel = 'h2' } = Astro.props;
 const { nombre, titulo, lema, estilo, redes, dibujo, textoDibujo } = canal.data;
-const forma = videos.length > 1 ? 'varios' : videos.length ? 'uno' : 'dos';
+const forma = ['dos', 'uno', 'uno par'][videos.length] ?? 'varios';
 ---
 <section class:list={['franja', estilo]} id={canal.id} style={tema(canal)}>
   <div class:list={['in', forma]}>

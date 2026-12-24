@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.34.0] - 2026-12-24
+
+### Added
+- `contenidos/`: cuatro videos nuevos (Claude Duet parte 2, 400 robots y las dos
+  partes de Claude Duet facil) y reproductor propio para los que aun no estan en
+  YouTube. Esos dos van como mp4 en `contenidos/public/archivos/` (22 MB en total).
+
 ## [0.33.2] - 2026-12-24
 
 ### Added
