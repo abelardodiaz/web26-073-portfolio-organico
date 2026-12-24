@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.32.2] - 2026-12-24
+
+### Changed
+- Vercel: `site/vercel.json` con `ignoreCommand`. El proyecto del portfolio solo
+  se vuelve a construir cuando cambia `site/` desde el ultimo deploy correcto
+  (`VERCEL_GIT_PREVIOUS_SHA`, con `HEAD^` de respaldo). Si git no puede comparar,
+  construye. Preparacion para una segunda carpeta (`contenidos/`) con su propio
+  proyecto en Vercel. Para revertir: borrar el archivo (la configuracion del
+  dashboard no se toco).
+- Pre-commit: segundo sanitize check sobre `contenidos/`. `sanitize_check.py`
+  gana `--allow-missing` para no bloquear commits mientras la carpeta no exista.
+
 ## [0.32.1] - 2026-11-21
 
 ### Fixed
