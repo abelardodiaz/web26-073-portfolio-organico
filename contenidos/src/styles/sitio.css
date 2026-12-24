@@ -39,6 +39,17 @@ a { color: inherit; }
 .rot p { margin-top: 12px; font-weight: 700; font-size: clamp(18px, 1.9vw, 23px); line-height: 1.25; color: #2a1040; max-width: 15em; }
 @media (min-width: 641px) { .rot p { max-width: 23em; } }
 @media (min-width: 641px) and (max-width: 1000px) { .azotea picture img { height: 440px; object-fit: cover; object-position: 32% 100%; } }
+.azotea .noche { position: absolute; inset: 0; opacity: 0; transition: opacity .45s; }
+.azotea .noche[hidden], .cielo[hidden] { display: none; }
+.es-noche .noche { opacity: 1; }
+.es-noche .rot p { color: #fff4dc; }
+.cielo { position: absolute; top: clamp(14px, 2.4vw, 32px); right: clamp(14px, 2.4vw, 32px); width: 48px; height: 48px; padding: 9px; border: 0; cursor: pointer; background: #231a28; box-shadow: 0 4px 0 #3a2050; }
+.cielo:hover { background: #3a2050; }
+.cielo:focus-visible { outline: 3px solid #fff4dc; outline-offset: 3px; box-shadow: 0 0 0 3px #231a28; }
+.cielo svg { width: 100%; height: 100%; shape-rendering: crispEdges; display: block; }
+.cielo .sol, .cielo[aria-pressed="true"] .luna { display: none; }
+.cielo[aria-pressed="true"] .sol { display: block; }
+@media (prefers-reduced-motion: reduce) { .azotea .noche { transition: none; } }
 .saltos ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
 .saltos li { background: var(--fondo); color: var(--texto); }
 .saltos a { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 64px; height: 100%; padding: 8px 6px; text-decoration: none; font-size: clamp(20px, 2.4vw, 30px); line-height: 1; }

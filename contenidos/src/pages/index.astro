@@ -4,6 +4,8 @@ import Franja from '../components/Franja.astro';
 import { tema, traeCanales, traeVideos } from '../lib';
 import azotea from '../assets/azotea.webp';
 import azoteaCel from '../assets/azotea-cel.webp';
+import noche from '../assets/azotea-noche.webp';
+import nocheCel from '../assets/azotea-cel-noche.webp';
 const [canales, videos] = await Promise.all([traeCanales(), traeVideos()]);
 // La azotea es pixel art ya optimizado: se sirve sin volver a comprimirla.
 ---
@@ -12,13 +14,22 @@ const [canales, videos] = await Promise.all([traeCanales(), traeVideos()]);
     <section class="azotea">
       <picture>
         <source media="(max-width:640px)" srcset={azoteaCel.src} width={azoteaCel.width} height={azoteaCel.height} />
-        <img src={azotea.src} width={azotea.width} height={azotea.height} fetchpriority="high" alt="Azotea al atardecer: el monito de Abelardo saluda, a su lado un globo de chat naranja y en el cielo un dron con una bolsa de sangre" />
+        <img src={azotea.src} width={azotea.width} height={azotea.height} fetchpriority="high" alt="Azotea con vista a la ciudad: el monito de Abelardo saluda, a su lado un globo de chat naranja y en el cielo un dron con una bolsa de sangre" />
+      </picture>
+      <picture class="noche" hidden>
+        <source media="(max-width:640px)" srcset={nocheCel.src} width={nocheCel.width} height={nocheCel.height} />
+        <img src={noche.src} width={noche.width} height={noche.height} loading="lazy" alt="" />
       </picture>
       <div class="rot"><div class="in"><h1>Mis videos</h1><p>Código, curiosidades e inteligencia artificial para la chamba.</p></div></div>
+      <button class="cielo" type="button" aria-pressed="false" aria-label="Portada de noche" title="Cambiar entre atardecer y noche" hidden>
+        <svg class="luna" viewBox="0 0 12 12" fill="#ffd88a" aria-hidden="true"><path d="M4 1h3v1H6v1H5v4h1v1h1v1h3V8h1v2h-1v1H8v1H4v-1H3v-1H2V9H1V5h1V3h1V2h1z" /></svg>
+        <svg class="sol" viewBox="0 0 12 12" fill="#ffd88a" aria-hidden="true"><path d="M5 0h2v2H5zM5 10h2v2H5zM0 5h2v2H0zM10 5h2v2h-2zM1 1h2v2H1zM9 1h2v2H9zM1 9h2v2H1zM9 9h2v2H9zM4 3h4v1h1v4H8v1H4V8H3V4h1z" /></svg>
+      </button>
     </section>
     <nav class="saltos" aria-label="Ir a un canal">
       <ul>{canales.map((c) => <li class={c.data.estilo} style={tema(c)}><a href={`#${c.id}`}>{c.data.nombre}</a></li>)}</ul>
     </nav>
     {canales.map((c) => <Franja canal={c} videos={videos.filter((v) => v.data.canal.id === c.id)} tope={8} />)}
   </main>
+  <script src="../scripts/portada.ts"></script>
 </Base>

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.35.0] - 2026-12-24
+
+### Added
+- `contenidos/`: boton en la portada para cambiar entre atardecer y noche. Abre
+  siempre en atardecer; la imagen de noche se baja hasta que alguien la pide.
+
 ## [0.34.0] - 2026-12-24
 
 ### Added
