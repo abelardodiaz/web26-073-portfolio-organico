@@ -189,7 +189,17 @@ def main():
         help="Strict mode (same behavior, for pre-commit hook compatibility)",
     )
 
+    parser.add_argument(
+        "--allow-missing",
+        action="store_true",
+        help="Exit 0 (skip) if the directory does not exist yet",
+    )
+
     args = parser.parse_args()
+
+    if args.allow_missing and not os.path.exists(args.dir):
+        print(f"SANITIZE CHECK - SKIP: '{args.dir}' does not exist yet.")
+        sys.exit(0)
 
     if not os.path.isdir(args.dir):
         print(f"Error: '{args.dir}' is not a valid directory.")

@@ -11,3 +11,9 @@ repos:
         language: python
         pass_filenames: false
         always_run: true
+      - id: sanitize-check-contenidos
+        name: Sanitize Check (contenidos/ only)
+        entry: python tools/sanitize_check.py --dir contenidos --allow-missing
+        language: python
+        pass_filenames: false
+        always_run: true
