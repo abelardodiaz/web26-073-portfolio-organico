@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.33.1] - 2026-12-24
+
+### Added
+- `/publicador-127/privacidad`: aviso de privacidad y condiciones de uso de la
+  app de Meta "Publicador 127" (Meta pide una direccion publica). Texto tal
+  cual lo aprobo Abelardo. Sin enlace en el menu.
+
 ## [0.33.0] - 2026-12-24
 
 ### Added
