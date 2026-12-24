@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.36.0] - 2026-12-24
+
+### Added
+- `contenidos/`: video del Cybercab (Checale, bro), como mp4 temporal de 8 MB
+  hasta que este en YouTube.
+
 ## [0.35.0] - 2026-12-24
 
 ### Added
