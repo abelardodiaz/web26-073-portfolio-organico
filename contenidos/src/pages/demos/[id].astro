@@ -1,0 +1,40 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { traeDemos, type Demo } from '../../lib';
+
+export async function getStaticPaths() {
+  return (await traeDemos()).map((demo) => ({ params: { id: demo.id }, props: { demo } }));
+}
+interface Props { demo: Demo }
+const { demo } = Astro.props;
+const { titulo, resumen, datos, aviso, carpeta, vinetas } = demo.data;
+const { Content } = await render(demo);
+const juego = `/jugar/${carpeta}/`;
+const [portada, ...otras] = vinetas;
+---
+<Base titulo={`${titulo} | Demo interactiva`} descripcion={resumen} imagen={portada.foto}>
+  <main class="ficha historieta">
+    <div class="in">
+      <a class="volver" href="/#demos">Volver a Demos</a>
+      <div class="cine">
+        <a class="hoja abre" href={juego} data-juego={juego} data-titulo={titulo}>
+          <Image src={portada.foto} alt={portada.texto} widths={[420, 760]} sizes="(max-width:820px) 92vw, 400px" loading="eager" />
+          <span class="tecla">Jugar la demo</span>
+        </a>
+        <div>
+          <h1>{titulo}</h1>
+          <p class="meta">{datos.join(' · ')}</p>
+          <div class="txt"><Content /></div>
+          <p class="sello">{aviso}</p>
+          {otras.length > 0 && <div class="tira">{otras.map(({ foto, texto }) => <Image src={foto} alt={texto} widths={[300, 520]} sizes="(max-width:820px) 44vw, 260px" loading="lazy" />)}</div>}
+          <h2>¿Quieres una para tu negocio?</h2>
+          <p class="txt">La armo a tu medida: tu historia, tus personajes y lo que tenga que cumplir. Búscame en <a href="https://abelardodiaz.dev">abelardodiaz.dev</a>.</p>
+          <p class="nota"><a href={`${juego}LICENCIAS.txt`}>Licencias de lo que usa la demo</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="../../scripts/demo.ts"></script>
+</Base>

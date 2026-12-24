@@ -2,6 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Canal = CollectionEntry<'canales'>;
 export type Video = CollectionEntry<'videos'>;
+export type Demo = CollectionEntry<'demos'>;
 
 export const traeCanales = async () =>
   (await getCollection('canales')).sort((a, b) => a.data.orden - b.data.orden);
@@ -10,6 +11,9 @@ export const traeVideos = async () =>
   (await getCollection('videos')).sort(
     (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime() || b.data.numero - a.data.numero,
   );
+
+export const traeDemos = async () =>
+  (await getCollection('demos')).sort((a, b) => a.data.orden - b.data.orden);
 
 export const tema = ({ data: { colores: c } }: Canal) =>
   `--fondo:${c.fondo};--texto:${c.texto};--boton:${c.boton};--texto-boton:${c.textoBoton};--partes:${c.partes}`;

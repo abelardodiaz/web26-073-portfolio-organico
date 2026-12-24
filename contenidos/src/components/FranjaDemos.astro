@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { Demo } from '../lib';
+interface Props { demos: Demo[] }
+const { demos } = Astro.props;
+---
+<section class="franja historieta" id="demos">
+  <div class="in">
+    <h2 class="nombre">Demos para jugar</h2>
+    <p class="lema">Historietas y juegos que se tocan. Ábrelos aquí mismo, sin instalar nada.</p>
+    {demos.map(({ id, data }) => (
+      <a class="hoja" href={`/demos/${id}/`}>
+        <div class="tira">
+          {data.vinetas.map(({ foto }) => <Image src={foto} alt="" widths={[360, 560, 760]} sizes="(max-width:760px) 88vw, 360px" loading="lazy" />)}
+        </div>
+        <div class="pie-hoja">
+          <div><h3>{data.titulo}</h3><small>{data.resumen}</small></div>
+          <span class="tecla">Ver la demo</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

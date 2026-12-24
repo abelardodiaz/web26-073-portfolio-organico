@@ -51,4 +51,20 @@ const videos = defineCollection({
       .refine((v) => v.youtube || v.archivo, 'Falta youtube o archivo'),
 });
 
-export const collections = { canales, videos };
+// Una demo es un archivo aquí y su carpeta en public/jugar, que se copia tal cual.
+const demos = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/demos' }),
+  schema: ({ image }) =>
+    z.object({
+      orden: z.number(),
+      titulo: z.string(),
+      resumen: z.string(),
+      datos: z.array(z.string()),
+      aviso: z.string(),
+      carpeta: z.string().regex(/^[\w-]+$/),
+      // La primera es la portada. Todas en vertical y del mismo tamaño.
+      vinetas: z.array(z.object({ foto: image(), texto: z.string() })).min(1).max(3),
+    }),
+});
+
+export const collections = { canales, videos, demos };
