@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.38.0] - 2026-12-24
+
+### Added
+- `contenidos/`: seccion Demos y la historieta interactiva "Una visita al
+  pediatra" (`/demos/visita-al-pediatra/`), con sus voces y licencias.
+- `.gitleaksignore`: excepcion de la regla `aws-access-token` en las tres mallas
+  3D de la demo (base64 que se parece a una llave; revisado, no hay secretos).
+
 ## [0.37.0] - 2026-12-24
 
 ### Added

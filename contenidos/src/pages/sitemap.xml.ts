@@ -1,11 +1,12 @@
 import type { APIRoute } from 'astro';
-import { traeCanales, traeVideos } from '../lib';
+import { traeCanales, traeDemos, traeVideos } from '../lib';
 
 export const GET: APIRoute = async ({ site }) => {
   const rutas = [
     '/',
     ...(await traeCanales()).map((c) => `/canales/${c.id}/`),
     ...(await traeVideos()).map((v) => `/videos/${v.id}/`),
+    ...(await traeDemos()).map((d) => `/demos/${d.id}/`),
   ];
   const cuerpo = rutas.map((r) => `<url><loc>${new URL(r, site)}</loc></url>`).join('');
   return new Response(

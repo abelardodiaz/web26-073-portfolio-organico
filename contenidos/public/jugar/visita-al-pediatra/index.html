@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Una visita al pediatra</title>
+<meta name="robots" content="noindex">
+<!-- Demo. Licencias de lo que usa: LICENCIAS.txt -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:400 800;font-display:swap;src:url(baloo2.woff2) format("woff2")}
+:root{color-scheme:light;--tinta:#1c1a33;--sol:#ffcb2e;--rojo:#f2505a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column;gap:10px;height:100dvh;padding:10px;background:#fff;color:var(--tinta);font:800 18px/1.25 "Baloo 2",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+main{position:relative;flex:1;border:4px solid var(--tinta);border-radius:6px;overflow:hidden;background:#8fd6da}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+nav{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;max-width:560px;width:100%;margin:0 auto}
+button{min-height:60px;padding:0 10px;border:4px solid var(--tinta);border-radius:16px;background:#fff;color:var(--tinta);font:800 22px/1.05 "Baloo 2",system-ui,sans-serif;cursor:pointer;touch-action:none;transition:transform .12s,background .2s}
+button:active{transform:scale(.96)}
+button svg{display:block;margin:auto}
+#numeros{display:flex;gap:6px;align-items:center}
+#numeros button{width:46px;min-height:46px;padding:0;border-radius:50%;border-color:#a9a7bd;color:#6d6a86;font-size:21px}
+#numeros :disabled{opacity:.55;border-style:dashed;cursor:default;transform:none}
+#numeros .vista{border-color:var(--tinta);color:var(--tinta)}
+#numeros [aria-current]{background:var(--rojo);color:#fff;border-color:var(--tinta)}
+#pide{background:var(--sol)}
+#pide:not(.pide){background:#fff}
+:focus-visible{outline:3px solid #1673d6;outline-offset:2px}
+#globo{position:absolute;left:0;top:0;width:max-content;max-width:min(calc(100% - 24px),330px);min-width:130px;padding:15px 24px;transform:scale(.6);opacity:0;visibility:hidden;pointer-events:none;transition:transform .22s cubic-bezier(.2,1.7,.4,1),opacity .14s,visibility 0s .2s}
+#globo.ver{transform:none;opacity:1;visibility:visible;transition-delay:0s}
+#globo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#globo path{fill:#fff;stroke:var(--tinta);stroke-width:3.5;stroke-linejoin:round}
+#globo p{position:relative;margin:0;text-align:center;text-wrap:balance;font-weight:800;font-size:clamp(21px,5.9vw,27px);line-height:1.1}
+main.bajito #globo{max-width:32%;padding:12px 18px}
+main.bajito #globo p{font-size:19px}
+#globo span{color:#8a88a3}
+#globo span.ya{color:var(--tinta)}
+#aro,#dedo,.pum{position:absolute;left:0;top:0;pointer-events:none}
+#aro{border:5px solid #fff;border-radius:50%;box-shadow:0 0 0 3px var(--tinta),inset 0 0 0 3px var(--tinta);animation:late 1.1s infinite ease-out}
+#dedo{width:58px;height:66px;animation:toca 1.1s infinite ease-in-out}
+@keyframes late{0%{scale:.72;opacity:1}75%,100%{scale:1.3;opacity:0}}
+@keyframes toca{0%,100%{translate:9px 11px}18%{translate:0 0}}
+.pum{margin:-14px 0 0;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:26px;line-height:1;color:var(--rojo);paint-order:stroke fill;-webkit-text-stroke:7px #fff;animation:pum .75s forwards}
+@keyframes pum{0%{scale:.3;opacity:0}22%{scale:1.25;opacity:1}40%{scale:1;opacity:1}100%{scale:1;opacity:0;translate:0 -16px}}
+#chispa{position:absolute;left:0;top:0;width:90px;height:90px;margin:-45px;pointer-events:none;opacity:0}
+#chispa.ya{animation:chispa .4s}
+@keyframes chispa{0%{scale:.3;opacity:1}70%{scale:1.15;opacity:1}100%{scale:1.3;opacity:0}}
+#hoja{z-index:3;pointer-events:none;transform-origin:0 50%;backface-visibility:hidden;box-shadow:0 0 0 4px var(--tinta)}
+main{perspective:1500px}
+#hoja.adelante{animation:adelante .7s cubic-bezier(.5,.05,.7,.6) forwards}
+#hoja.atras{transform-origin:100% 50%;animation:atras .7s cubic-bezier(.5,.05,.7,.6) forwards}
+#hoja.suave{animation:suave .3s forwards}
+@keyframes adelante{100%{transform:rotateY(-96deg)}}
+@keyframes atras{100%{transform:rotateY(96deg)}}
+@keyframes suave{to{opacity:0}}
+#sonido,#voces{position:absolute;right:10px;bottom:10px;z-index:2;width:48px;min-height:48px;padding:0;border-radius:50%}
+#voces{right:auto;left:10px}
+[aria-pressed=true] .no,[aria-pressed=false] .si{display:none}
+[aria-pressed=false]{color:#8a88a3}
+#portada{position:absolute;left:0;right:0;top:5%;z-index:2;margin:0;text-align:center;font-size:clamp(44px,14vw,76px);line-height:.92;color:var(--sol);-webkit-text-stroke:10px var(--tinta);paint-order:stroke fill;rotate:-4deg;opacity:0;visibility:hidden;scale:.85;pointer-events:none;transition:opacity .2s,scale .3s cubic-bezier(.2,1.7,.4,1),visibility 0s .3s}
+#portada.ver{opacity:1;visibility:visible;scale:1;transition-delay:0s}
+main.bajito #portada{font-size:min(40px,7vw);top:9%;left:3%;right:auto}
+#cartucho{position:absolute;left:12px;top:12px;z-index:2;max-width:calc(100% - 24px);padding:5px 16px 3px;border:4px solid var(--tinta);background:var(--sol);font-size:23px;line-height:1.15;opacity:0;visibility:hidden;translate:-14px 0;pointer-events:none;transition:opacity .2s,translate .25s,visibility 0s .25s}
+#cartucho.ver{opacity:1;visibility:visible;translate:0;transition-delay:0s}
+#carga{z-index:4;padding:14px 18px;border:4px solid var(--tinta);border-radius:14px;background:#fff;position:absolute;inset:auto 28px 40%;max-width:380px;margin:auto;text-align:center;font-size:20px;transition:opacity .35s;pointer-events:none}
+#carga.fuera{opacity:0}
+#barra{height:14px;margin-top:8px;border:3px solid var(--tinta);border-radius:8px;background:#fff;overflow:hidden}
+#barra b{display:block;height:100%;width:3%;background:var(--sol);transition:width .2s;animation:empieza 5s ease-out forwards}
+@keyframes empieza{from{min-width:3%}to{min-width:16%}}
+#aviso{position:absolute;z-index:5;inset:auto 12px 12px;max-width:460px;margin:auto;padding:12px 14px;border-radius:10px;background:var(--tinta);color:#fff;font-size:16px}
+[hidden]{display:none!important}
+@media(orientation:landscape) and (max-height:560px){body{flex-direction:row}nav{grid-template-columns:1fr;width:158px;margin:0;align-content:center}#numeros{display:grid;grid-template-columns:46px 46px;justify-content:center;gap:8px 14px}}
+@media(orientation:portrait) and (max-width:400px){nav{gap:8px}#numeros{gap:4px}#numeros button{width:44px;min-height:44px}#pide{padding:0 4px;font-size:20px}}
+@media(orientation:portrait) and (max-width:345px){#numeros{display:grid;grid-template-columns:44px 44px}}
+@media(prefers-reduced-motion:reduce){#globo,button,#carga{transition:none}#aro,#dedo{animation:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<!--precarga-->
+<link rel="modulepreload" href="three.module.min.js">
+<link rel="modulepreload" href="three.core.min.js">
+<link rel="modulepreload" href="pagina.js">
+<link rel="modulepreload" href="motor/cuadro.js">
+<link rel="modulepreload" href="motor/luz.js">
+<link rel="modulepreload" href="motor/dibujo.js">
+<link rel="modulepreload" href="motor/mezcla.js">
+<link rel="modulepreload" href="motor/director.js">
+<link rel="modulepreload" href="motor/tocar.js">
+<link rel="modulepreload" href="motor/globo.js">
+<link rel="modulepreload" href="motor/libro.js">
+<link rel="modulepreload" href="motor/reparto.js">
+<link rel="modulepreload" href="motor/sonidos.js">
+<link rel="modulepreload" href="motor/voz.js">
+<link rel="modulepreload" href="capitulo.js">
+<link rel="modulepreload" href="vinetas/sala.js">
+<link rel="modulepreload" href="vinetas/juguetes.js">
+<link rel="modulepreload" href="objetos/dinosaurio.js">
+<link rel="modulepreload" href="motor/formas.js">
+<link rel="modulepreload" href="motor/material.js">
+<link rel="modulepreload" href="objetos/carrito.js">
+<link rel="modulepreload" href="objetos/cuento.js">
+<link rel="modulepreload" href="vinetas/lectura.js">
+<link rel="modulepreload" href="movimientos/hablar.js">
+<link rel="modulepreload" href="vinetas/puerta.js">
+<link rel="modulepreload" href="vinetas/bascula.js">
+<link rel="modulepreload" href="vinetas/consultorio.js">
+<link rel="modulepreload" href="vinetas/armado-sala.js">
+<link rel="modulepreload" href="movimientos/sentado.js">
+<link rel="modulepreload" href="movimientos/apoyar.js">
+<link rel="modulepreload" href="motor/dedos.js">
+<link rel="modulepreload" href="motor/agarres.js">
+<link rel="modulepreload" href="mama/viaje.js">
+<link rel="modulepreload" href="movimientos/alcanzar.js">
+<link rel="modulepreload" href="movimientos/gestos.js">
+<link rel="modulepreload" href="movimientos/vida.js">
+<link rel="modulepreload" href="vinetas/caras-sala.js">
+<link rel="modulepreload" href="vinetas/caras.js">
+<link rel="modulepreload" href="doctora/movimientos.js">
+<link rel="modulepreload" href="movimientos/expresiones.js">
+<link rel="modulepreload" href="doctora/ajustes.js">
+<link rel="modulepreload" href="vinetas/comun.js">
+<link rel="modulepreload" href="motor/actor.js">
+<link rel="modulepreload" href="motor/ajustes.js">
+<link rel="modulepreload" href="objetos/cuarto.js">
+<link rel="modulepreload" href="objetos/silla-sala.js">
+<link rel="modulepreload" href="objetos/mesita.js">
+<link rel="modulepreload" href="objetos/planta.js">
+<link rel="modulepreload" href="objetos/letrero.js">
+<link rel="modulepreload" href="objetos/cartel-pregunta.js">
+<link rel="modulepreload" href="objetos/recepcion.js">
+<link rel="modulepreload" href="objetos/duda.js">
+<link rel="modulepreload" href="objetos/ventana.js">
+<link rel="modulepreload" href="vinetas/armado-puerta.js">
+<link rel="modulepreload" href="movimientos/pasito.js">
+<link rel="modulepreload" href="objetos/pared-puerta.js">
+<link rel="modulepreload" href="objetos/puerta.js">
+<link rel="modulepreload" href="objetos/cartel.js">
+<link rel="modulepreload" href="objetos/bolsa.js">
+<link rel="modulepreload" href="objetos/camilla.js">
+<link rel="modulepreload" href="vinetas/armado-bascula.js">
+<link rel="modulepreload" href="vinetas/caras-bascula.js">
+<link rel="modulepreload" href="objetos/repisa.js">
+<link rel="modulepreload" href="objetos/regla.js">
+<link rel="modulepreload" href="objetos/osito.js">
+<link rel="modulepreload" href="objetos/bascula.js">
+<link rel="modulepreload" href="motor/malla.js">
+<link rel="modulepreload" href="objetos/tira-estatura.js">
+<link rel="modulepreload" href="objetos/banquito.js">
+<link rel="modulepreload" href="objetos/cartel-ritmo.js">
+<link rel="modulepreload" href="objetos/calcetines.js">
+<link rel="modulepreload" href="objetos/tenis-sueltos.js">
+<link rel="modulepreload" href="vinetas/armado-consultorio.js">
+<link rel="modulepreload" href="objetos/lampara.js">
+<link rel="modulepreload" href="objetos/corazon.js">
+<link rel="modulepreload" href="objetos/sonido.js">
+<link rel="modulepreload" href="personajes/todos.js">
+<link rel="modulepreload" href="personajes/nino.js">
+<link rel="modulepreload" href="motor/personaje.js">
+<link rel="modulepreload" href="motor/cara.js">
+<link rel="modulepreload" href="personajes/mama.js">
+<link rel="modulepreload" href="mama/mama.js">
+<link rel="modulepreload" href="mama/persona.js">
+<link rel="modulepreload" href="mama/ajustes.js">
+<link rel="modulepreload" href="mama/movimientos.js">
+<link rel="modulepreload" href="mama/carino.js">
+<link rel="modulepreload" href="mama/manitas.js">
+<link rel="modulepreload" href="personajes/papa.js">
+<link rel="modulepreload" href="papa/papa.js">
+<link rel="modulepreload" href="papa/persona.js">
+<link rel="modulepreload" href="papa/ajustes.js">
+<link rel="modulepreload" href="papa/movimientos.js">
+<link rel="modulepreload" href="papa/carino.js">
+<link rel="modulepreload" href="papa/manitas.js">
+<link rel="modulepreload" href="personajes/doctora.js">
+<link rel="modulepreload" href="doctora/doctora.js">
+<link rel="modulepreload" href="objetos/estetoscopio.js">
+<link rel="preload" as="fetch" crossorigin href="personajes/nino.json">
+<link rel="preload" as="fetch" crossorigin href="mama/mama.json">
+<link rel="preload" as="fetch" crossorigin href="papa/papa.json">
+<!--/precarga-->
+</head>
+<body>
+<main>
+<canvas id="lienzo" role="img" aria-label="Historieta de un niño que va al pediatra."></canvas>
+<div id="pums" aria-hidden="true"></div>
+<svg id="chispa" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-44 9-16 34-32 20-8 46 0 20 8 34 32 9 16 0 44-9 16-34 32-20 8-46 0-20-8-34-32-9-16Z" fill="#fff" stroke="#1c1a33" stroke-width="3.5" stroke-linejoin="round"/></svg>
+<div id="globo"><svg aria-hidden="true"><path/></svg><p aria-live="polite"></p></div>
+<div id="cartucho"></div>
+<button id="voces" aria-pressed="true" aria-label="Quitar las voces"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h20v13H14l-6 5v-5H4Z"/><path class="si" d="M9.500 11.500h.01M14 11.500h.01M18.500 11.500h.01" stroke-width="3.600"/><path class="no" d="M2 25 26 2"/></svg></button>
+<h1 id="portada">Una visita<br>al pediatra</h1>
+<button id="sonido" aria-pressed="true" aria-label="Quitar el sonido"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v6h4l6 5V5L7 10Z" fill="currentColor"/><path class="si" d="M17 9.500q3 3.500 0 7M20.500 6.500q5 6.500 0 13"/><path class="no" d="m17.500 10 6 6m0-6-6 6"/></svg></button>
+<canvas id="hoja" aria-hidden="true" hidden></canvas>
+<div id="aro" hidden></div>
+<svg id="dedo" viewBox="0 0 58 66" aria-hidden="true" hidden><path d="M14 5c4-3 9 0 10 5l4 18c2-3 8-3 9 1 3-2 8-1 9 3 4-1 8 2 8 7l-1 13c-1 8-7 12-15 12h-6c-6 0-10-2-14-7L6 41c-3-5 3-9 7-6l5 4-7-26c-1-3 0-6 3-8Z" fill="#fff" stroke="#1c1a33" stroke-width="3.6" stroke-linejoin="round"/></svg>
+<div id="carga"><span>Preparando la historieta…</span><div id="barra"><b></b></div></div>
+<div id="aviso" role="alert" hidden></div>
+</main>
+<nav aria-label="Controles"><div id="numeros" role="group" aria-label="Viñetas: toca un número para regresar o repetir"></div><button id="pide">Sigue</button></nav>
+<script>addEventListener('error',e=>{if(!window.lista&&(e.target?.tagName==='SCRIPT'||e.message)){const a=document.getElementById('aviso');a.hidden=false;a.textContent='No se pudo abrir en este navegador. Prueba con Chrome actualizado y recarga la página.'}},true)</script>
+<script type="module" src="pagina.js"></script>
+</body>
+</html>

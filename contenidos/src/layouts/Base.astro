@@ -9,11 +9,12 @@ import foto from '../assets/foto.png';
 import azotea from '../assets/azotea.webp';
 import sitio from '../data/sitio.json';
 import Redes from '../components/Redes.astro';
-import { tema, traeCanales } from '../lib';
+import { tema, traeCanales, traeDemos } from '../lib';
 
 interface Props { titulo: string; descripcion: string; imagen?: ImageMetadata; datos?: object }
 const { titulo, descripcion, imagen, datos } = Astro.props;
 const canales = await traeCanales();
+const hayDemos = (await traeDemos()).length > 0;
 const social = await getImage(
   imagen ? { src: imagen, format: 'jpg' } : { src: azotea, width: 1200, height: 630, fit: 'cover', format: 'jpg' },
 );
@@ -43,8 +44,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <header class="barra">
       <div class="in">
         <a class="yo" href="/"><Image src={foto} alt="" width={72} height={72} loading="eager" />Abelardo Díaz</a>
-        <nav aria-label="Canales">
-          <ul>{canales.map((c) => <li><a href={`/#${c.id}`}>{c.data.nombre}</a></li>)}</ul>
+        <nav aria-label="Secciones">
+          <ul>{canales.map((c) => <li><a href={`/#${c.id}`}>{c.data.nombre}</a></li>)}{hayDemos && <li><a href="/#demos">Demos</a></li>}</ul>
         </nav>
       </div>
     </header>
