@@ -3,21 +3,21 @@ canal: checale-bro
 numero: 6
 titulo: "Le llegó su carro solito y ni volante trae"
 fecha: 2026-12-24
-dura: "1:33"
+dura: "1:29"
 portada: ./portadas/cybercab.webp
-archivo: cybercab.mp4
+youtube: t2z7GUfiyRY
 partes:
   - [0, "Llegó solito"]
-  - [7.95, "Ni volante trae"]
-  - [18.52, "Según Tesla"]
-  - [21.35, "Manejarlo a mano"]
-  - [32.95, "¿Y si se confunde?"]
-  - [50.62, "¿Cuánto cuesta?"]
-  - [58.29, "Si no pagas"]
-  - [63.62, "Hasta aquí"]
-  - [70.95, "En revisión"]
-  - [75.19, "¿Y en México?"]
-  - [84.69, "Chécale, bro"]
+  - [7.45, "Ni volante trae"]
+  - [17.47, "Según Tesla"]
+  - [20.19, "Manejarlo a mano"]
+  - [31.39, "¿Y si se confunde?"]
+  - [48.23, "¿Cuánto cuesta?"]
+  - [55.66, "Si no pagas"]
+  - [60.78, "Hasta aquí"]
+  - [67.93, "En revisión"]
+  - [72.05, "¿Y en México?"]
+  - [81.17, "Chécale, bro"]
 nota: "Precios convertidos con el dólar a 19.96 pesos, el 24 de diciembre de 2026. La animación está hecha con código y la voz es la mía, clonada con IA."
 ---
 

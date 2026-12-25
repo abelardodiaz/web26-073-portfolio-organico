@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.39.0] - 2026-12-25
+
+### Changed
+- `contenidos/`: el video del Cybercab se ve con el reproductor de YouTube, con
+  la version corta (1:29) y sus 11 partes con tiempos nuevos.
+
+### Removed
+- `contenidos/public/archivos/cybercab.mp4` (8 MB): ya no hace falta.
+
 ## [0.38.0] - 2026-12-24
 
 ### Added
