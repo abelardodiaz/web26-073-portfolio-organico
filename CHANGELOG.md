@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.42.0] - 2026-12-26
+
+### Added
+- `contenidos/`: reel "El más famoso del Mundial 2026 fue un pato" (Chécale,
+  bro, 0:29), como mp4 temporal de 3 MB hasta que este en YouTube.
+- `contenidos/`: liga de Facebook de "¿Le pasas tu WiFi al vecino? Ya eres
+  empresa".
+
+### Changed
+- `contenidos/`: "¿Le pasas tu WiFi al vecino? Ya eres empresa" se ve con el
+  reproductor de YouTube.
+
+### Removed
+- `contenidos/public/archivos/empresa-de-internet.mp4` (7.6 MB): ya no hace falta.
+
 ## [0.41.0] - 2026-12-26
 
 ### Added
