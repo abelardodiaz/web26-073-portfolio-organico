@@ -1,0 +1,21 @@
+GALERÍA DE MÚSCULOS: licencias
+
+Código, dibujos y textos
+  Hechos para este proyecto. No usa imágenes, dibujos ni código de terceros.
+
+Tipografía
+  Alegreya Sans, de Huerta Tipográfica.
+  Copyright 2013 The Alegreya Sans Project Authors
+  (https://github.com/huertatipografica/Alegreya-Sans)
+  Licencia SIL Open Font License 1.1. Texto completo en letra/OFL.txt.
+
+Fuentes de la anatomía
+  Se consultaron para revisar datos; no se copió nada de ellas.
+  Las de cada músculo están al pie de su lámina. Las del mapa del cuerpo:
+  - Kenhub: espalda, hombro, infraespinoso, fascia toracolumbar, muslo, sartorio,
+    recto del abdomen, esternocleidomastoideo, antebrazo, tibial anterior, gastrocnemio
+  - TeachMeAnatomy: espalda superficial y región glútea
+  - LibreTexts en español: músculos del tronco, de la pierna y el pie
+  - Utah Education Network (Pressbooks): músculos de la pierna y la cadera
+  - Wikipedia: oblicuo externo y vistas de frente y de espalda con grabados
+    del atlas de Gray de 1918 (dominio público)

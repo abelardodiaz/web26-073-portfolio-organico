@@ -7,7 +7,7 @@ const { demos } = Astro.props;
 <section class="franja historieta" id="demos">
   <div class="in">
     <h2 class="nombre">Demos para jugar</h2>
-    <p class="lema">Historietas y juegos que se tocan. Ábrelos aquí mismo, sin instalar nada.</p>
+    <p class="lema">Historietas, juegos y láminas que se tocan. Ábrelas aquí mismo, sin instalar nada.</p>
     {demos.map(({ id, data }) => (
       <a class="hoja" href={`/demos/${id}/`}>
         <div class="tira">

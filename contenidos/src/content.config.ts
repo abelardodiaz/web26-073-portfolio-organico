@@ -62,6 +62,9 @@ const demos = defineCollection({
       datos: z.array(z.string()),
       aviso: z.string(),
       carpeta: z.string().regex(/^[\w-]+$/),
+      boton: z.string().default('Jugar la demo'),
+      // Cierra con la invitación a pedir una para un negocio.
+      negocio: z.boolean().default(true),
       // La primera es la portada. Todas en vertical y del mismo tamaño.
       vinetas: z.array(z.object({ foto: image(), texto: z.string() })).min(1).max(3),
     }),
