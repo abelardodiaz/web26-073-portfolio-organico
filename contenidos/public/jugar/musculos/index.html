@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Galería de músculos</title>
+<meta name="claude:search" content="Galería interactiva de músculos, en español. Un cuerpo humano dibujado a tinta, de frente y de espalda, sirve de mapa: se toca un músculo y se abre una ficha con su animación. Trae cuatro láminas animadas para mover con el dedo: bíceps, tríceps, los dos juntos y cuádriceps. Atlas de anatomía, mapa muscular, material educativo.">
+<style>
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(letra/alegreya-sans-400.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-style:italic;font-display:swap;src:url(letra/alegreya-sans-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(letra/alegreya-sans-500.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(letra/alegreya-sans-700.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:800;font-display:swap;src:url(letra/alegreya-sans-800.woff2) format("woff2")}
+:root{color-scheme:light dark;
+--fondo:light-dark(#fff,#14171b);--texto:light-dark(#1f2327,#eef0f2);--texto2:light-dark(#555d65,#b3bac1);--linea:light-dark(#d9dde1,#343a41);--campo:light-dark(#f1f2f4,#1f2429);
+--tinta:light-dark(#23272c,#07090b);--hueso:light-dark(#e6e8ea,#d9dcdf);--hueso2:light-dark(#c9cdd1,#aeb4ba);--hueso3:light-dark(#8d949b,#747c84);
+--piel:light-dark(#f6eeea,#2c2725);--piel2:light-dark(#d9c8c0,#5e4f48);--piel3:light-dark(#a58d83,#c0a69b);
+--rojo:#cf4a3f;--rojo2:#c03f36;--rojo3:#7d1f1b;--fibra:#7d1f1b;--luz:#f2a596;--tendon:#f7ecd9;--tendon2:#c9b48f;
+--azul:light-dark(#3157d0,#5b7ff0);--verde:light-dark(#2a8750,#3aa566);--pesa:light-dark(#4a5560,#6b7783);--pesa2:light-dark(#93a0ab,#aab5bf);--liga:light-dark(#1f8f8a,#2fa8a2);
+--cuerpo:light-dark(#d5d9dd,#a9b0b7);--placa:light-dark(#e6e8eb,#c3c8cd);--borde:light-dark(#7d858d,#626a72);--brillo:light-dark(#fafbfb,#d9dde0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fondo);color:var(--texto);font:400 18px/1.4 "Alegreya Sans","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+#galeria{max-width:1180px;margin:auto;padding:16px 16px 40px}
+h1{font-size:clamp(34px,9vw,52px);line-height:1.02;font-weight:800;margin:0;letter-spacing:-.01em}
+h2{font-size:28px;line-height:1.1;font-weight:800;margin:0}
+p{margin:0}
+svg{display:block;width:100%;height:auto}
+.sub{margin-top:4px;color:var(--texto2);font-size:19px}
+button{font:700 18px/1 "Alegreya Sans","Segoe UI",Roboto,sans-serif;color:var(--texto);background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px;border-radius:8px}
+.lados{display:flex;width:max-content;margin:12px auto 0;border:2px solid var(--texto);border-radius:24px;overflow:hidden}
+.lados button{height:44px;padding:0 22px}
+.lados [aria-pressed=true]{background:var(--texto);color:var(--fondo)}
+.mapa{max-width:470px;margin:6px auto 0}
+.vista{position:relative;margin:0}
+.vista[data-off]{display:none}
+.vista figcaption{display:none;text-align:center;color:var(--texto2)}
+.mapa .m,.toque{cursor:pointer}.arte .toque{display:none}
+.m.sel .base{fill:var(--hueso3)}.m.r.sel .base{fill:var(--rojo)}.m.sel path:last-child{stroke-width:3.4;stroke:var(--tinta)}
+.rot{position:absolute;min-height:44px;padding:4px 10px;border-radius:22px;transform:translateY(-50%)}
+.rot[aria-pressed=true]{background:var(--texto);color:var(--fondo)}
+.ficha{background:var(--fondo);position:fixed;z-index:2;inset:auto 0 0;border-top:2px solid var(--texto);padding:12px 16px 16px;display:grid;grid-template-columns:clamp(92px,30vw,124px) minmax(0,1fr);gap:16px;align-items:center;animation:sube .25s ease-out}
+@keyframes sube{from{transform:translateY(100%)}}
+.arte{display:block;background:var(--campo);border-radius:10px;overflow:hidden}
+.ficha .latin{font-style:italic;color:var(--texto2);line-height:1.2}
+.ficha .hace{margin-top:4px;font-size:19px;line-height:1.25}
+.ficha h2{padding-right:44px;font-size:26px}
+#f-ver{height:46px;padding:0 20px;margin-top:10px;border-radius:23px;background:var(--rojo2);color:#fff}
+#f-otra{display:block;min-height:44px;padding:0;margin-top:2px;text-align:left;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+#cerrar{position:absolute;top:6px;right:8px;width:44px;height:44px;padding:0;display:grid;place-items:center}
+#cerrar svg{width:20px}
+.con-ficha #galeria{padding-bottom:270px}
+.serie{margin-top:36px}
+.cartas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin-top:14px;align-items:start}
+.carta{padding:0;text-align:left;font-weight:400;font-size:17px;line-height:1.2}
+.carta b{display:block;font-size:20px;line-height:1.15;margin-top:8px}
+.carta .q{color:var(--texto2);display:block}
+.carta u{display:block;font-weight:700;margin-top:2px;text-underline-offset:3px}
+.oculta{display:none}
+.pie{font-size:15px;color:var(--texto2);border-top:1px solid var(--linea);padding-top:14px;margin-top:34px;max-width:75ch}
+.pie p+p{margin-top:10px}.pie a{color:inherit}
+.barra{position:sticky;top:0;z-index:1;background:var(--fondo);border-bottom:1px solid var(--linea)}
+#volver{height:48px;padding:0 16px 0 12px;display:flex;align-items:center;gap:6px}
+#volver svg{width:18px}
+@media(min-width:640px){
+.sala{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:center}
+.ficha{position:relative;inset:auto;border:0;padding:0;display:block;animation:none}
+.ficha .arte{margin-bottom:12px}#cerrar{display:none}.ficha h2{padding:0;font-size:30px}.con-ficha #galeria{padding-bottom:40px}
+.cartas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1000px){.lados{display:none}.mapa{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}.vista,.vista[data-off]{display:block}.vista figcaption{display:block}.sala{grid-template-columns:minmax(0,1fr) 290px;margin-top:10px}#volver{margin-left:max(0px,calc(50vw - 500px))}}
+@media(prefers-reduced-motion:reduce){.ficha{animation:none}}
+</style>
+</head>
+<body>
+<main id="galeria">
+<h1>Galería de músculos</h1>
+<p class="sub">Toca un músculo en rojo y míralo trabajar.</p>
+<div class="sala">
+<div>
+<div class="lados" role="group" aria-label="Lado del cuerpo"><button type="button" id="b-frente" aria-pressed="true">Frente</button><button type="button" id="b-atras" aria-pressed="false">Espalda</button></div>
+<div class="mapa" id="mapa"></div>
+</div>
+<section class="ficha" id="ficha" aria-live="polite" hidden>
+<div class="arte" id="f-arte"></div>
+<div><h2 id="f-nombre"></h2><p class="latin" id="f-latin"></p><p class="hace" id="f-hace"></p><button type="button" id="f-ver">Ver la lámina</button><button type="button" id="f-otra"></button></div>
+<button type="button" id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3L17 17M17 3L3 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+</section>
+</div>
+<section class="serie">
+<h2>Láminas</h2>
+<div class="cartas" id="cartas"></div>
+</section>
+<div class="pie">
+<p>Es material educativo, no da consejo médico. El cuerpo es un esquema: las formas están simplificadas y no aparecen todos los músculos. En crema van los tendones y otros tejidos.</p>
+<p>Nombres y lugares revisados en
+<a href="https://www.kenhub.com/es/library/anatomia-es/musculos-de-la-espalda" target="_blank" rel="noopener">Kenhub</a>,
+<a href="https://teachmeanatomy.info/es/extremidad-inferior/musculos/region-glutea/" target="_blank" rel="noopener">TeachMeAnatomy</a>,
+<a href="https://espanol.libretexts.org/Bookshelves/Biologia/Biologia_Humana/Libro%3A_Laboratorio_de_Anatom%C3%ADa_Humana/08%3A_Los_M%C3%BAsculos_Axiales/8.02%3A_Los_M%C3%BAsculos_del_Tronco" target="_blank" rel="noopener">LibreTexts</a> y
+<a href="https://en.wikipedia.org/wiki/Muscular_system" target="_blank" rel="noopener">Wikipedia</a>, que reúne grabados del atlas de Gray. Cada lámina trae sus propias fuentes.</p>
+</div>
+</main>
+<div id="visor" hidden>
+<div class="barra"><button type="button" id="volver"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12 2L5 9L12 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver a la galería</button></div>
+<div id="hojas"></div>
+</div>
+<script src="cuerpo.js"></script>
+<script src="laminas/biceps.js"></script>
+<script src="laminas/triceps.js"></script>
+<script src="laminas/biceps-triceps.js"></script>
+<script src="laminas/cuadriceps.js"></script>
+<script src="galeria.js"></script>
+</body>
+</html>

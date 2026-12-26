@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 }
 interface Props { demo: Demo }
 const { demo } = Astro.props;
-const { titulo, resumen, datos, aviso, carpeta, vinetas } = demo.data;
+const { titulo, resumen, datos, aviso, carpeta, boton, negocio, vinetas } = demo.data;
 const { Content } = await render(demo);
 const juego = `/jugar/${carpeta}/`;
 const [portada, ...otras] = vinetas;
@@ -21,7 +21,7 @@ const [portada, ...otras] = vinetas;
       <div class="cine">
         <a class="hoja abre" href={juego} data-juego={juego} data-titulo={titulo}>
           <Image src={portada.foto} alt={portada.texto} widths={[420, 760]} sizes="(max-width:820px) 92vw, 400px" loading="eager" />
-          <span class="tecla">Jugar la demo</span>
+          <span class="tecla">{boton}</span>
         </a>
         <div>
           <h1>{titulo}</h1>
@@ -29,8 +29,8 @@ const [portada, ...otras] = vinetas;
           <div class="txt"><Content /></div>
           <p class="sello">{aviso}</p>
           {otras.length > 0 && <div class="tira">{otras.map(({ foto, texto }) => <Image src={foto} alt={texto} widths={[300, 520]} sizes="(max-width:820px) 44vw, 260px" loading="lazy" />)}</div>}
-          <h2>¿Quieres una para tu negocio?</h2>
-          <p class="txt">La armo a tu medida: tu historia, tus personajes y lo que tenga que cumplir. Búscame en <a href="https://abelardodiaz.dev">abelardodiaz.dev</a>.</p>
+          {negocio && <><h2>¿Quieres una para tu negocio?</h2>
+          <p class="txt">La armo a tu medida: tu historia, tus personajes y lo que tenga que cumplir. Búscame en <a href="https://abelardodiaz.dev">abelardodiaz.dev</a>.</p></>}
           <p class="nota"><a href={`${juego}LICENCIAS.txt`}>Licencias de lo que usa la demo</a></p>
         </div>
       </div>

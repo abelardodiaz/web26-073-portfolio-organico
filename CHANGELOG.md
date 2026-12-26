@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.41.0] - 2026-12-26
+
+### Added
+- `contenidos/`: video largo "¿Para qué quieres un asistente, si ya tienes el
+  chat?" (Chamba Inteligente, 5:04), como mp4 temporal de 11 MB hasta que este
+  en YouTube.
+- `contenidos/`: demo "Galería de músculos" (`/demos/musculos/`), con cuatro
+  láminas. Las demos aceptan `boton` y `negocio`.
+- `contenidos/`: ligas de Facebook de Claude Duet parte 0 y del ejercito de bots.
+
+### Changed
+- `contenidos/`: Claude Duet parte 0 se ve con el reproductor de YouTube, y "El
+  detector" del ejercito de bots pasa a 1:17.
+
+### Removed
+- `contenidos/public/archivos/claude-duet-parte-0.mp4` (9 MB): ya no hace falta.
+
 ## [0.40.0] - 2026-12-26
 
 ### Added

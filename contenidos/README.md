@@ -54,9 +54,9 @@ ffmpeg -i original.mp4 -vf scale=720:1280:flags=lanczos -c:v libx264 -preset slo
 ## Agregar una demo interactiva
 
 1. Copia la carpeta de la demo, con su `index.html` y rutas relativas, a `public/jugar/nombre-de-la-demo/`. Sale tal cual, así que antes revisa que no traiga datos privados y agrega un `LICENCIAS.txt`.
-2. Crea `src/content/demos/nombre-de-la-demo.md` con título, resumen, datos, aviso, `carpeta` y de una a tres viñetas verticales del mismo tamaño.
+2. Crea `src/content/demos/nombre-de-la-demo.md` con título, resumen, datos, aviso, `carpeta` y de una a tres viñetas verticales del mismo tamaño. `boton` cambia el texto del botón, y `negocio: false` quita la invitación del final.
 
-La demo se baja hasta que alguien toca **Jugar la demo**. `src/scripts/demo.ts` la abre encima de la página y al salir la quita del todo.
+La demo se baja hasta que alguien toca su botón. `src/scripts/demo.ts` la abre encima de la página y al salir la quita del todo.
 
 ## Agregar un canal
 
