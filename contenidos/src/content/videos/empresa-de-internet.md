@@ -5,7 +5,9 @@ titulo: "¿Le pasas tu WiFi al vecino? Ya eres empresa"
 fecha: 2026-12-26
 dura: "1:28"
 portada: ./portadas/empresa.webp
-archivo: empresa-de-internet.mp4
+youtube: sOKKndznBjQ
+enlaces:
+  facebook: https://www.facebook.com/reel/1913925646299144/
 partes:
   - [0, "El vecino"]
   - [6.77, "Una antena"]
