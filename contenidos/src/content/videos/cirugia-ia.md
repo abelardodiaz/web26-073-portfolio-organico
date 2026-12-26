@@ -6,6 +6,8 @@ fecha: 2026-12-23
 dura: "1:24"
 portada: ./portadas/cirugias.webp
 youtube: w8E_s_Ooz24
+enlaces:
+  tiktok: https://www.tiktok.com/@checalebro/video/7722667214318374152
 partes:
   - [0, "El gancho"]
   - [6.434, "La nariz"]

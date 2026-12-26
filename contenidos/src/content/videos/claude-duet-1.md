@@ -6,6 +6,8 @@ fecha: 2026-12-24
 dura: "1:22"
 portada: ./portadas/duet1.webp
 youtube: u2ExQWufWEw
+enlaces:
+  facebook: https://www.facebook.com/reel/2198055180824296/
 partes:
   - [0, "Apaga tu compu"]
   - [14.8, "El mapa"]

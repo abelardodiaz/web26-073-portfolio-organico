@@ -29,8 +29,8 @@ const canales = defineCollection({
     }),
 });
 
-// Un video nuevo es un archivo más en src/content/videos. Lleva su id de YouTube o, si
-// todavía no está ahí, un .mp4 en public/archivos.
+// Un video nuevo es un archivo más en src/content/videos. Lleva su id de YouTube;
+// el .mp4 en public/archivos es solo para los que todavía no están ahí.
 const videos = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/videos' }),
   schema: ({ image }) =>

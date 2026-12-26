@@ -8,6 +8,7 @@ portada: ./portadas/luna.webp
 youtube: tifWGNbmAhs
 enlaces:
   facebook: https://www.facebook.com/reel/4736108593341063/
+  tiktok: https://www.tiktok.com/@checalebro/video/7722790429854272786
 partes:
   - [0, "El gancho"]
   - [9.065, "Diez vueltas"]

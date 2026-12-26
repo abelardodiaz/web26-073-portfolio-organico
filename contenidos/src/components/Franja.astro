@@ -3,10 +3,11 @@ import { Image } from 'astro:assets';
 import Titulo from './Titulo.astro';
 import Redes from './Redes.astro';
 import Portadas from './Portadas.astro';
-import { tema, type Canal, type Video } from '../lib';
+import { caben, tema, type Canal, type Video } from '../lib';
 interface Props { canal: Canal; videos: Video[]; tope?: number; nivel?: 'h1' | 'h2' }
 const { canal, videos, tope = Infinity, nivel: Nivel = 'h2' } = Astro.props;
 const { nombre, titulo, lema, estilo, redes, dibujo, textoDibujo } = canal.data;
+const salen = caben(videos, tope);
 const forma = ['dos', 'uno', 'uno par'][videos.length] ?? 'varios';
 ---
 <section class:list={['franja', estilo]} id={canal.id} style={tema(canal)}>
@@ -17,8 +18,8 @@ const forma = ['dos', 'uno', 'uno par'][videos.length] ?? 'varios';
       {!videos.length && <p class="pronto">El primer video sale pronto.</p>}
       <Redes enlaces={redes} de={nombre} />
     </div>
-    {videos.length > 0 && <Portadas videos={videos.slice(0, tope)} />}
+    {videos.length > 0 && <Portadas videos={salen} />}
     {!videos.length && dibujo && <Image class="dibujo" src={dibujo} alt={textoDibujo ?? ''} />}
-    {videos.length > tope && <a class="todos" href={`/canales/${canal.id}/`}>Ver los {videos.length} videos</a>}
+    {videos.length > salen.length && <a class="todos" href={`/canales/${canal.id}/`}>Ver los {videos.length} videos</a>}
   </div>
 </section>

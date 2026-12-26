@@ -118,9 +118,11 @@ a { color: inherit; }
 .recorte .solo .red::before, .recorte .solo .red::after { content: none; }
 
 /* portadas */
-.rejilla { display: grid; gap: 22px 16px; margin-top: 30px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rejilla { display: grid; gap: 22px 16px; margin-top: 30px; grid-auto-flow: dense; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .rejilla a { display: block; text-decoration: none; }
 .rejilla img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 14px; box-shadow: 0 8px 0 rgba(28, 12, 50, .35); transition: transform .15s; }
+.rejilla .ancha { grid-column: span 2; }
+.rejilla .ancha img { aspect-ratio: 16/9; }
 .rejilla a:hover img { transform: translateY(-5px); }
 .rejilla h3 { font-size: clamp(21px, 2.1vw, 25px); line-height: 1.08; margin-top: 16px; text-wrap: balance; }
 .rejilla small { font-size: 15px; font-weight: 700; }
@@ -137,6 +139,8 @@ a { color: inherit; }
 .volver { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .cine { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 22px 48px; align-items: start; margin-top: 4px; }
 .pantalla { position: relative; width: 100%; max-width: min(100%, calc(84vh * 9 / 16)); margin-inline: auto; aspect-ratio: 9/16; border-radius: 16px; overflow: hidden; background: #140d1f; }
+.cine.ancho { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.ancho .pantalla { aspect-ratio: 16/9; max-width: 100%; }
 .pantalla iframe, .pantalla video, .pantalla img { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .pantalla a span { position: absolute; inset: auto 0 0; padding: 14px; text-align: center; font-weight: 700; color: #fff; background: rgba(20, 13, 31, .82); }
 .ficha h1 { font-size: clamp(38px, 5vw, 62px); line-height: 1; text-wrap: balance; }
@@ -152,7 +156,7 @@ a { color: inherit; }
 #aviso:empty { display: none; }
 .nota { margin-top: 26px; font-size: 16px; max-width: 36em; }
 .mas .rejilla { margin-top: 14px; }
-@media (max-width: 820px) { .cine { grid-template-columns: minmax(0, 1fr); } .pantalla { max-width: min(100%, 430px); } }
+@media (max-width: 820px) { .cine, .cine.ancho { grid-template-columns: minmax(0, 1fr); } .pantalla { max-width: min(100%, 430px); } .ancho .pantalla { max-width: 100%; } }
 
 /* demos: hoja de historieta, con tinta gruesa y puntos de imprenta */
 .franja.historieta, .ficha.historieta { background: radial-gradient(circle, #f4604f 0 21%, transparent 22%) 0 0 / 15px 15px, var(--fondo); }

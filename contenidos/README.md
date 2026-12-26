@@ -10,7 +10,7 @@ pnpm build
 
 ## Agregar un video
 
-1. Pon la portada (9:16, 720 px de ancho) en `src/content/videos/portadas/`.
+1. Pon la portada en `src/content/videos/portadas/`: 9:16 y 720 px de ancho, o 16:9 y 1280 px si el video es acostado. De ahí sale la forma del reproductor y de la tarjeta.
 2. Crea `src/content/videos/nombre-del-video.md`. Ese nombre queda en la dirección, así que ya no lo cambies.
 
 ```yaml
@@ -35,9 +35,11 @@ De qué trata, en dos o tres frases.
 
 - Lleva `youtube` o `archivo`; sin ninguno de los dos el sitio no se construye. Pon el de YouTube ya que el video sea público.
 - `enlaces`, `partes` y `nota` son opcionales. La red que no tenga liga no sale.
-- En la portada del sitio salen los 8 más nuevos de cada canal. Los demás, en la página del canal.
+- En la portada del sitio salen los 8 más nuevos de cada canal (uno acostado cuenta como dos). Los demás, en la página del canal.
 
 ## Un video que todavía no está en YouTube
+
+Lo normal es esperar a que esté en YouTube y poner su liga. Esto es para la excepción.
 
 1. Saca una copia ligera, de unos 10 MB. Lo que entra a git se queda en su historial, aunque luego lo borres.
 
