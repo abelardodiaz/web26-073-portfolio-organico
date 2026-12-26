@@ -154,7 +154,7 @@ a { color: inherit; }
 .partes button[aria-pressed='true'] { background: var(--boton); color: var(--texto-boton); }
 #aviso { margin-top: 8px; font-weight: 700; text-align: center; }
 #aviso:empty { display: none; }
-.nota { margin-top: 26px; font-size: 16px; max-width: 36em; }
+.nota { overflow-wrap: anywhere; margin-top: 26px; font-size: 16px; max-width: 36em; }
 .mas .rejilla { margin-top: 14px; }
 @media (max-width: 820px) { .cine, .cine.ancho { grid-template-columns: minmax(0, 1fr); } .pantalla { max-width: min(100%, 430px); } .ancho .pantalla { max-width: 100%; } }
 

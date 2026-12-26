@@ -5,7 +5,9 @@ titulo: "¿Ya pagas Claude? Así empiezas con Claude Code y Claude Duet"
 fecha: 2026-12-26
 dura: "1:28"
 portada: ./portadas/duet0.webp
-archivo: claude-duet-parte-0.mp4
+youtube: VmGgNPCiADo
+enlaces:
+  facebook: https://www.facebook.com/reel/2617788842051698/
 partes:
   - [0, "La pregunta"]
   - [12.67, "A lo mejor ya lo pagas"]
