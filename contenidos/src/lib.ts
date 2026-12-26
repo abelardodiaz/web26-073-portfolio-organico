@@ -18,6 +18,12 @@ export const traeDemos = async () =>
 export const tema = ({ data: { colores: c } }: Canal) =>
   `--fondo:${c.fondo};--texto:${c.texto};--boton:${c.boton};--texto-boton:${c.textoBoton};--partes:${c.partes}`;
 
+// La forma del video sale de su portada: si es más ancha que alta, va acostado y ocupa dos lugares.
+export const acostado = ({ data: { portada } }: Video) => portada.width > portada.height;
+
+export const caben = (videos: Video[], lugares: number) =>
+  videos.filter((v) => (lugares -= acostado(v) ? 2 : 1) >= 0);
+
 export const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 export const fechaLarga = (f: Date) =>

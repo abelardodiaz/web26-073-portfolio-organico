@@ -6,6 +6,8 @@ fecha: 2026-12-24
 dura: "1:29"
 portada: ./portadas/cybercab.webp
 youtube: t2z7GUfiyRY
+enlaces:
+  tiktok: https://www.tiktok.com/@checalebro/video/7723255409733029138
 partes:
   - [0, "Llegó solito"]
   - [7.45, "Ni volante trae"]

@@ -37,7 +37,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={new URL(social.src, Astro.site)} />
-    <meta name="twitter:card" content={imagen ? 'summary' : 'summary_large_image'} />
+    <meta name="twitter:card" content={imagen && imagen.width <= imagen.height ? 'summary' : 'summary_large_image'} />
     {datos && <script type="application/ld+json" is:inline set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} />}
   </head>
   <body>

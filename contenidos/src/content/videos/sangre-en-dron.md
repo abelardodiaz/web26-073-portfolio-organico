@@ -8,6 +8,7 @@ portada: ./portadas/drones.webp
 youtube: t6L-eFsdFLY
 enlaces:
   facebook: https://www.facebook.com/reel/29725402867114396/
+  tiktok: https://www.tiktok.com/@checalebro/video/7722528691032526132
 partes:
   - [0, "El choque"]
   - [8.713, "Florida"]

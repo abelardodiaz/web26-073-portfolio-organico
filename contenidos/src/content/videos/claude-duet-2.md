@@ -6,6 +6,8 @@ fecha: 2026-12-24
 dura: "1:35"
 portada: ./portadas/duet2.webp
 youtube: "-fPoYzqCuoA"
+enlaces:
+  facebook: https://www.facebook.com/reel/1190467157282034/
 partes:
   - [0, "Laptop y VPS"]
   - [17.95, "El caso real"]

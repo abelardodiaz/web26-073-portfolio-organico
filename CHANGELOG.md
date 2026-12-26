@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.40.0] - 2026-12-26
+
+### Added
+- `contenidos/`: 10 videos. Con YouTube: ballena gris, Neuralink, Voyager 1, el
+  ejercito de bots, OpenClaw (horizontal), ChatGPT version AbeloDev y Claude
+  Duet parte 3. Con mp4 temporal (21 MB en total): Claude Duet parte 0, Ya
+  tienes una empresa de internet y Ya casi tienes un ChatGPT.
+- `contenidos/`: tarjeta y reproductor para videos horizontales, y ligas de
+  Facebook y TikTok que faltaban en 8 videos.
+
 ## [0.39.0] - 2026-12-25
 
 ### Changed

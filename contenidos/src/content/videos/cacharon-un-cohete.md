@@ -8,6 +8,7 @@ portada: ./portadas/cohete.webp
 youtube: GmIc_poDeAU
 enlaces:
   facebook: https://www.facebook.com/reel/994580170155985/
+  tiktok: https://www.tiktok.com/@checalebro/video/7722402496710282503
 partes:
   - [0, "Edificio"]
   - [6.69, "Starship"]

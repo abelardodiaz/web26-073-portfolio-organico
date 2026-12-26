@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Redes from '../../components/Redes.astro';
 import Portadas from '../../components/Portadas.astro';
 import redesTodas from '../../data/redes.json';
-import { fechaLarga, reloj, tema, traeCanales, traeVideos, type Canal, type Video } from '../../lib';
+import { acostado, caben, fechaLarga, reloj, tema, traeCanales, traeVideos, type Canal, type Video } from '../../lib';
 
 export async function getStaticPaths() {
   const [canales, videos] = await Promise.all([traeCanales(), traeVideos()]);
@@ -14,7 +14,7 @@ export async function getStaticPaths() {
     props: {
       video,
       canal: canales.find((c) => c.id === video.data.canal.id)!,
-      otros: videos.filter((v) => v !== video && v.data.canal.id === video.data.canal.id).slice(0, 4),
+      otros: caben(videos.filter((v) => v !== video && v.data.canal.id === video.data.canal.id), 4),
     },
   }));
 }
@@ -23,7 +23,8 @@ const { video, canal, otros } = Astro.props;
 const { titulo, fecha, dura, portada, youtube, archivo, enlaces, partes, nota } = video.data;
 const { Content } = await render(video);
 // Si ya tiene YouTube, manda YouTube aunque siga el archivo.
-const enYouTube = youtube && redesTodas.youtube.video + youtube;
+const ancho = acostado(video);
+const enYouTube = youtube && redesTodas.youtube[ancho ? 'largo' : 'video'] + youtube;
 const propio = youtube ? undefined : `/archivos/${archivo}`;
 const susRedes = { ...enlaces, ...(enYouTube && { youtube: enYouTube }) };
 const resumen = (video.body ?? '').trim().replace(/\s+/g, ' ');
@@ -45,7 +46,7 @@ const datos = {
   <main class:list={['ficha', canal.data.estilo]} style={tema(canal)}>
     <div class="in">
       <a class="volver" href={`/#${canal.id}`}>Volver a {canal.data.nombre}</a>
-      <div class="cine">
+      <div class:list={['cine', { ancho }]}>
         <div>
           {propio ? (
             <div class="pantalla">

@@ -6,6 +6,9 @@ fecha: 2026-12-24
 dura: "1:12"
 portada: ./portadas/robots.webp
 youtube: M_d_UqJ3wyQ
+enlaces:
+  facebook: https://www.facebook.com/reel/1716406536818226/
+  tiktok: https://www.tiktok.com/@checalebro/video/7722997746621353234
 partes:
   - [0, "400 robots"]
   - [7.6, "Los humanoides"]
