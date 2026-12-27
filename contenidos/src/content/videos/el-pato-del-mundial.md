@@ -5,7 +5,9 @@ titulo: "El más famoso del Mundial 2026 fue un pato"
 fecha: 2026-12-26
 dura: "0:29"
 portada: ./portadas/pato.webp
-archivo: el-pato-del-mundial.mp4
+youtube: 5RQnGGDayn0
+enlaces:
+  facebook: https://www.facebook.com/reel/1849022513031838/
 partes:
   - [0, "Abuelo, cuéntame"]
   - [5.5, "¿Y ese pato?"]

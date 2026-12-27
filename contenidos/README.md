@@ -33,23 +33,15 @@ nota: "Fuentes o avisos, si hay."
 De qué trata, en dos o tres frases.
 ```
 
-- Lleva `youtube` o `archivo`; sin ninguno de los dos el sitio no se construye. Pon el de YouTube ya que el video sea público.
+- Solo entran videos que ya son públicos en YouTube, con su `youtube`. Si uno no está ahí, no se publica aquí.
 - `enlaces`, `partes` y `nota` son opcionales. La red que no tenga liga no sale.
 - En la portada del sitio salen los 8 más nuevos de cada canal (uno acostado cuenta como dos). Los demás, en la página del canal.
 
-## Un video que todavía no está en YouTube
+## Los videos con archivo propio
 
-Lo normal es esperar a que esté en YouTube y poner su liga. Esto es para la excepción.
+Cinco videos de antes de esa regla usan `archivo`, un `.mp4` en `public/archivos/`. No agregues más.
 
-1. Saca una copia ligera, de unos 10 MB. Lo que entra a git se queda en su historial, aunque luego lo borres.
-
-```sh
-ffmpeg -i original.mp4 -vf scale=720:1280:flags=lanczos -c:v libx264 -preset slower -crf 28 \
-  -profile:v high -pix_fmt yuv420p -g 60 -c:a aac -b:a 128k -movflags +faststart nombre.mp4
-```
-
-2. Ponla en `public/archivos/` y en el `.md` usa `archivo: nombre.mp4` en lugar de `youtube`.
-3. Cuando lo subas a YouTube, cambia `archivo` por `youtube` y borra el `.mp4`. La dirección de la página no cambia.
+Cuando uno llegue a YouTube, cambia `archivo` por `youtube`, revisa que los tiempos de `partes` le queden a esa versión y borra el `.mp4`. La dirección de la página no cambia.
 
 ## Agregar una demo interactiva
 
