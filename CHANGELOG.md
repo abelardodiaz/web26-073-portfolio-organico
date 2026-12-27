@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.43.0] - 2026-12-27
+
+### Added
+- `contenidos/`: reel "¿Te sobra un cuarto? Primo incluido" (Chécale, bro, 1:21),
+  con YouTube y Facebook.
+
+### Changed
+- `contenidos/`: "El más famoso del Mundial 2026 fue un pato" se ve con el
+  reproductor de YouTube, con portada nueva y liga de Facebook.
+- `contenidos/README.md`: regla nueva, una tanda al día y solo con videos que ya
+  estén en YouTube. Quedan cinco de antes con archivo propio.
+
+### Removed
+- `contenidos/public/archivos/el-pato-del-mundial.mp4` (3 MB): ya no hace falta.
+
 ## [0.42.0] - 2026-12-26
 
 ### Added
