@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.45.0] - 2026-12-28
+
+### Added
+- `contenidos/`: reel "Una falla de 14 años y medio internet corrió a
+  actualizarse" (AbeloDev, 1:26), con YouTube y Facebook.
+
 ## [0.44.0] - 2026-12-28
 
 ### Added
