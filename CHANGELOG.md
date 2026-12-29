@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.44.0] - 2026-12-28
+
+### Added
+- `contenidos/`: tanda del 28 de diciembre, cinco videos que ya están en YouTube.
+  - Chécale, bro: "¿Te operarías con este doctor? El examen de la UNAM" (0:33),
+    "Grabó la Tierra desde el cielo... con una hielera" (5:30, horizontal) y
+    "Abuelo, ¿qué es cruzazulear? El Cruz Azul bicampeón" (0:32).
+  - AbeloDev: "¿Por qué Claude Duet me pide la huella?" (parte 4, 1:20) y
+    "Sabotearon refris y se robaron 6,300 millones de dólares" (1:19).
+  - Todos llevan liga de Facebook, menos el de la hielera.
+
 ## [0.43.0] - 2026-12-27
 
 ### Added
