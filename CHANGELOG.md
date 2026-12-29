@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.45.1] - 2026-12-28
+
+### Fixed
+- Vercel: el `ignoreCommand` de `site/` y `contenidos/` termina en `|| exit 1`.
+  Si el commit anterior ya no está en la copia recortada que baja Vercel, git sale
+  con 128 y el despliegue quedaba en ERROR (pasó en `site` el 27 y el 28 de
+  diciembre). Ahora en ese caso compila.
+
 ## [0.45.0] - 2026-12-28
 
 ### Added
