@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.46.0] - 2027-01-01
+
+### Added
+- `contenidos/`: dos videos de Chécale, bro: "¿Qué tanto le metieron al GTA 6 en
+  13 años?" (5:49, horizontal) y "Abuelo, hoy no voy a la escuela" (0:26), con
+  YouTube, Facebook y TikTok.
+- `contenidos/`: ligas de Facebook y TikTok en el video de la hielera.
+
+### Changed
+- `contenidos/`: "ChatGPT ya maneja tu compu" (Chamba Inteligente) pasa de 1:28
+  a 1:25, sin la mención de la prueba que termina el 2 de enero. Mismo nombre de
+  archivo y misma dirección.
+
 ## [0.45.1] - 2026-12-28
 
 ### Fixed

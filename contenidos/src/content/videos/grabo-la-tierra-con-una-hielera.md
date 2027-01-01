@@ -6,6 +6,9 @@ fecha: 2026-12-28
 dura: "5:30"
 portada: ./portadas/hielera.webp
 youtube: YNIlRN6LYX0
+enlaces:
+  facebook: https://www.facebook.com/reel/1925731362206950/
+  tiktok: https://www.tiktok.com/@checalebro/video/7725171297788890376
 partes:
   - [0, "¿Quién es Faber?"]
   - [40, "La hielera"]

@@ -22,7 +22,7 @@
 project:
   code: web26-073
   name: Portfolio Organico
-  version: 0.45.1
+  version: 0.46.0
   status: development
   description: Presencia publica tecnica via GitHub portfolio site + micro-repos + social media
   type: hybrid
@@ -46,5 +46,5 @@ stack:
   tooling: python-3.12
   content: markdown-mdx
 
-updated_at: "2026-12-28T23:35:52"
+updated_at: "2027-01-01T11:31:00"
 updated_by: claude-073

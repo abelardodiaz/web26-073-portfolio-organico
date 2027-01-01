@@ -3,7 +3,7 @@ canal: chamba-inteligente
 numero: 3
 titulo: "ChatGPT ya maneja tu compu: “Mijo, ¿dónde le pico?”"
 fecha: 2026-12-24
-dura: "1:28"
+dura: "1:25"
 portada: ./portadas/chatgpt.webp
 archivo: chatgpt-maneja-tu-compu.mp4
 partes:
@@ -15,7 +15,7 @@ partes:
   - [48.75, "También se equivoca"]
   - [58.55, "Antes de mandar"]
   - [65.35, "¿Cuánto cuesta?"]
-  - [76.02, "¿Quién te marca más?"]
+  - [72.95, "¿Quién te marca más?"]
 nota: "Este video lo hice yo, no es oficial de OpenAI. La voz es la mía, clonada con IA. Los nombres y números de las pantallas son inventados."
 ---
 
