@@ -8,6 +8,7 @@ portada: ./portadas/abuelo-gta-6.webp
 youtube: YbjkwqwUJQo
 enlaces:
   facebook: https://www.facebook.com/reel/1370694011796956/
+  tiktok: https://www.tiktok.com/@checalebro/video/7725123208982269202
 partes:
   - [0, "Abuelo, cuéntame"]
   - [7, "¿Qué juego salió?"]

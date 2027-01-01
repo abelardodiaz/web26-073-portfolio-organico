@@ -6,6 +6,9 @@ fecha: 2026-12-30
 dura: "5:49"
 portada: ./portadas/gta-6-en-13-anos.webp
 youtube: qPYI9ib8gS4
+enlaces:
+  facebook: https://www.facebook.com/reel/1772782377838103/
+  tiktok: https://www.tiktok.com/@checalebro/video/7725519511452912914
 partes:
   - [0, "Una tienda y un robo"]
   - [25, "La Llorona"]
